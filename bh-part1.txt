@@ -1,0 +1,1664 @@
+/* ---------- English (default) + Arabic ---------- */
+const I18N = (() => {
+  const TEXT = {
+    en: {
+      logo1: 'BRIDGE', logo2: 'HEROES', tag: n => `${n} LEVELS · 30 WORLDS · 30 BOSSES`,
+      play: 'PLAY', level: n => `Level ${n}`,
+      levels: 'Levels', shop: 'Shop', upgrades: 'Upgrades', gift: 'Gift', settings: 'Settings', back: 'Back',
+      bossStars: (boss, got) => `Boss: ${boss} · ${got}/24 stars`,
+      start: 'Start', paused: 'Paused', resume: 'Resume', restart: 'Restart', pause: 'Pause',
+      sfx: 'Sound effects', music: 'Music', on: 'On', off: 'Off', language: 'Language',
+      reset: 'Reset progress', resetQ: 'Reset everything?', resetInfo: 'Levels, stars, coins and purchases start over', erase: 'Reset', cancel: 'No, go back',
+      drag: 'Drag left and right', shieldUp: 'SHIELD!', weapon: w => `Weapon: ${w}`, shieldBroken: 'Shield broken!',
+      win: 'You win!', winAll: 'You beat the game!', survived: (n, k) => `${n} soldiers left · ${k} enemies down`, next: 'Next level', replay: 'Replay',
+      lose: 'Army wiped out!', reached: p => `You made it ${p}% of the way`, canUpgrade: 'You have coins for an upgrade. Get stronger and come back', revive: c => `Revive for ${c} coins`, retry: 'Try again',
+      lockedLevel: 'Finish the level before it first', noCoins: 'Not enough coins. Win more levels', giftTaken: "Today's gift is taken. Come back tomorrow", giftGot: 'Daily gift: 150 coins',
+      chars: 'Characters', bullets: 'Bullet color', buy: 'Buy', use: 'Select', using: 'Selected', owned: 'Owned', bought: n => `${n} is yours!`,
+      canvas: 'Playfield', noWebgl: "This browser can't run 3D graphics (WebGL2). Try an up-to-date Safari or Chrome.",
+      code: 'Cheat code', codePh: 'Type the code', codeGo: 'OK', codeBad: 'Wrong code', codeOk: 'Code accepted! 9999 coins and every level unlocked',
+      combo: 'COMBO', frenzy: 'FRENZY!', strike: 'Airstrike', strikeCd: s => `${s}s`, shieldGot: 'Shield!', tier: n => `Squad tier ${n}`, elite: 'Elite',
+      rank: r => `Rank ${r}`, rankCoins: n => `Rank bonus +${n}`, enraged: 'ENRAGED!',
+      mods: { rush: ['Rush', 'Enemies move faster'], rich: ['Rich', 'Double coins and more drops'], horde: ['Horde', 'More enemies, but weaker'], elite: ['Elites', 'Crowned enemies everywhere'], last: ['Last Stand', 'Smaller squad, but +45% damage'] },
+      mobs: { spitter: ['Spitter', 'NEW: it stops at range and lobs a glob at your lane. Keep moving'], jumper: ['Jumper', 'NEW: it hops at you in bursts. Kill it before it lands'], warden: ['Warden', 'NEW: it heals the horde around it. Kill it first'], splitter: ['Splitter', 'NEW: it breaks into two grunts when it dies'], phaser: ['Phaser', 'NEW: it goes see-through and your bullets pass straight through. Time your fire'] },
+      hazs: { press: ['Crusher', 'NEW: a slab hammers one lane. Read the shadow and step out'], sniper: ['Sniper', 'NEW: it locks onto your lane, then fires down it'], magnet: ['Magnet', 'NEW: it drags your squad toward its side'], spikes: ['Spikes', 'NEW: three plates rise in a row. Slip through the last one'], wall: ['Barrier', 'NEW: it eats your bullets. Break it down or you cannot shoot past it'] },
+    },
+    ar: {
+      logo1: 'أبطال', logo2: 'الجسر', tag: n => `${n} مرحلة · 30 عالم · 30 زعيم`,
+      play: 'العب', level: n => `المرحلة ${n}`,
+      levels: 'المراحل', shop: 'المتجر', upgrades: 'التطوير', gift: 'الهدية', settings: 'الإعدادات', back: 'رجوع',
+      bossStars: (boss, got) => `الزعيم: ${boss} · ${got}/24 نجمة`,
+      start: 'ابدأ', paused: 'إيقاف مؤقت', resume: 'كمّل', restart: 'من الأول', pause: 'إيقاف مؤقت',
+      sfx: 'المؤثرات', music: 'المزيكا', on: 'شغالة', off: 'مقفولة', language: 'اللغة',
+      reset: 'مسح التقدم', resetQ: 'تمسح كل التقدم؟', resetInfo: 'المراحل والنجوم والعملات والمشتريات هترجع من الأول', erase: 'امسح', cancel: 'لأ، رجوع',
+      drag: 'اسحب يمين وشمال', shieldUp: 'درع!', weapon: w => `السلاح: ${w}`, shieldBroken: 'الدرع اتكسر!',
+      win: 'كسبت!', winAll: 'كسبت اللعبة كلها!', survived: (n, k) => `فضل معاك ${n} جندي · قضيت على ${k}`, next: 'المرحلة اللي بعدها', replay: 'تاني',
+      lose: 'جيشك خلص!', reached: p => `وصلت ${p}% من المرحلة`, canUpgrade: 'معاك عملات تكفي تطوير.. قوّي جيشك وارجع', revive: c => `كمّل بـ ${c} عملة`, retry: 'حاول تاني',
+      lockedLevel: 'خلّص المرحلة اللي قبلها الأول', noCoins: 'العملات مش كفاية.. اكسب مراحل أكتر', giftTaken: 'خدت هدية النهارده.. تعالى بكرة', giftGot: 'هدية اليوم: 150 عملة',
+      chars: 'الشخصيات', bullets: 'لون الطلق', buy: 'اشتري', use: 'اختار', using: 'متختار', owned: 'عندك', bought: n => `${n} بقى بتاعك!`,
+      canvas: 'ساحة اللعب', noWebgl: 'المتصفح ده مش بيدعم رسوم 3D (WebGL2). جرّب تفتح اللعبة في Safari أو Chrome محدّث.',
+      code: 'كود الغش', codePh: 'اكتب الكود', codeGo: 'تم', codeBad: 'الكود غلط', codeOk: 'الكود صح! 9999 عملة وكل المراحل اتفتحت',
+      combo: 'كومبو', frenzy: 'جنون!', strike: 'ضربة جوية', strikeCd: s => `${s} ث`, shieldGot: 'درع!', tier: n => `الجيش مستوى ${n}`, elite: 'نخبة',
+      rank: r => `تقدير ${r}`, rankCoins: n => `مكافأة التقدير +${n}`, enraged: 'اتجنن!',
+      mods: { rush: ['انطلاق', 'العدو أسرع'], rich: ['غني', 'عملات مضاعفة وسقوط أكتر'], horde: ['حشد', 'أعداء أكتر بس أضعف'], elite: ['نخبة', 'أعداء متوّجين في كل حتة'], last: ['آخر نفس', 'جيش أقل بس ضرر +45%'] },
+      mobs: { spitter: ['الباصق', 'جديد: بيقف من بعيد ويقذف على ممرك. فضل متحرك'], jumper: ['النطاط', 'جديد: بينط عليك دفعات. اقتله قبل ما ينزل'], warden: ['المعالج', 'جديد: بيشفي اللي حواليه. اقتله الأول'], splitter: ['المتفتت', 'جديد: لما يموت بيتحول لجنديين'], phaser: ['الشبح', 'جديد: بيبقى شفاف والرصاص بيعدي منه. اضرب في الوقت الصح'] },
+      hazs: { press: ['الكباس', 'جديد: حجر بيدق على ممر واحد. شوف الظل وابعد'], sniper: ['القناص', 'جديد: بيقفل على ممرك وبعدين يضرب فيه'], magnet: ['المغناطيس', 'جديد: بيشد جيشك ناحيته'], spikes: ['المسامير', 'جديد: تلات ألواح بتطلع ورا بعض. عدّي من الأخير'], wall: ['الحاجز', 'جديد: بياكل رصاصك. اكسره أو مش هتعرف تضرب'] },
+    }
+  };
+  const NAMES = {
+    en: {
+      /* one list per biome, in world order: world w is biome w%5, round floor(w/5) */
+      worlds: [['Sea Bridge', 'Deep Reef', 'Storm Coast', 'Sunken Fleet', 'Kraken Bay', 'Black Tide'],
+        ['Sand Valley', 'Dune Sea', 'Scorpion Flats', 'Sun Temple', 'Mirage Waste', 'Glass Desert'],
+        ['Ice Pass', 'Frozen Lake', 'Glacier Wall', 'Aurora Peaks', 'Whiteout', 'Ice Citadel'],
+        ['Lava Land', 'Ash Fields', 'Magma Core', 'Ember Ridge', 'Inferno Gate', 'Molten Throne'],
+        ['Neon City', 'Grid Sector', 'Synth District', 'Chrome Spire', 'Data Storm', 'Titan Core']],
+      bosses: [['Captain Shark', 'Reef Warden', 'Storm Bringer', 'Ghost Galleon', 'Kraken', 'Abyss Lord'],
+        ['Desert Guardian', 'Dune Wyrm', 'Scarab King', 'Sun Pharaoh', 'Mirage Twin', 'Sand Colossus'],
+        ['Frost Giant', 'Glacier Golem', 'Aurora Beast', 'Snow Wyrm', 'White Terror', 'Ice Titan'],
+        ['Lava Beast', 'Cinder Drake', 'Magma Golem', 'Ash Lord', 'Inferno Wyrm', 'Molten King'],
+        ['Mecha Titan', 'Grid Reaper', 'Chrome Hydra', 'Data Wraith', 'Neon Colossus', 'Core Overlord']],
+      weapons: { rifle: 'Rifle', smg: 'SMG', shotgun: 'Shotgun', minigun: 'Minigun', laser: 'Laser', rocket: 'Rocket Launcher' },
+      ups: {
+        start: ['Starting Squad', l => `+${l} soldiers at the start of a level`],
+        dmg: ['Bullet Power', l => `+${l * 8}% damage`],
+        rate: ['Fire Rate', l => `+${l * 5}% faster shooting`],
+        coin: ['Coin Bonus', l => `+${l * 10}% coins`]
+      },
+      skins: { hero: 'Blue Trooper', ranger: 'Ranger', ninja: 'Ninja', pirate: 'Pirate', astronaut: 'Astronaut', robot: 'Robot', knight: 'Knight', king: 'King' },
+      colors: { classic: 'Weapon colors', ruby: 'Ruby red', emerald: 'Emerald', ice: 'Ice blue', pink: 'Hot pink', violet: 'Violet', shadow: 'Shadow', rainbow: 'Rainbow' }
+    },
+    ar: {
+      worlds: [['جسر البحر', 'الشعاب العميقة', 'ساحل العاصفة', 'الأسطول الغارق', 'خليج الكراكن', 'المد الأسود'],
+        ['وادي الرمال', 'بحر الكثبان', 'سهل العقارب', 'معبد الشمس', 'أرض السراب', 'الصحرا الزجاجية'],
+        ['ممر الجليد', 'البحيرة المتجمدة', 'حائط الجليد', 'قمم الشفق', 'العاصفة البيضا', 'قلعة الجليد'],
+        ['أرض البركان', 'حقول الرماد', 'قلب الماجما', 'حرف الجمر', 'بوابة الجحيم', 'عرش المنصهر'],
+        ['مدينة النيون', 'قطاع الشبكة', 'حي السينث', 'برج الكروم', 'عاصفة البيانات', 'قلب التيتان']],
+      bosses: [['كابتن القرش', 'حارس الشعب', 'جالب العاصفة', 'سفينة الأشباح', 'الكراكن', 'سيد الهاوية'],
+        ['حارس الصحراء', 'تنين الكثبان', 'ملك الجعارين', 'فرعون الشمس', 'توأم السراب', 'عملاق الرمال'],
+        ['عملاق الثلج', 'جولم الجليد', 'وحش الشفق', 'تنين الثلج', 'الرعب الأبيض', 'تيتان الجليد'],
+        ['وحش البركان', 'تنين الجمر', 'جولم الماجما', 'سيد الرماد', 'تنين الجحيم', 'الملك المنصهر'],
+        ['التيتان الآلي', 'حاصد الشبكة', 'هيدرا الكروم', 'شبح البيانات', 'عملاق النيون', 'سيد القلب']],
+      weapons: { rifle: 'البندقية', smg: 'الرشاش', shotgun: 'الخرطوش', minigun: 'المينيجان', laser: 'الليزر', rocket: 'القاذف' },
+      ups: {
+        start: ['جنود البداية', l => `تبدأ كل مرحلة بـ ${l} جنود زيادة`],
+        dmg: ['قوة الطلقة', l => `ضرر زيادة ${l * 8}%`],
+        rate: ['سرعة الضرب', l => `سرعة زيادة ${l * 5}%`],
+        coin: ['مكافأة العملات', l => `عملات زيادة ${l * 10}%`]
+      },
+      skins: { hero: 'الجندي الأزرق', ranger: 'الكشاف', ninja: 'النينجا', pirate: 'القرصان', astronaut: 'رائد الفضاء', robot: 'الروبوت', knight: 'الفارس', king: 'الملك' },
+      colors: { classic: 'ألوان السلاح', ruby: 'أحمر ياقوتي', emerald: 'أخضر زمردي', ice: 'أزرق تلجي', pink: 'بينك', violet: 'بنفسجي', shadow: 'أسود ظل', rainbow: 'قوس قزح' }
+    }
+  };
+  /* [name, hint] for each of the 40 levels */
+  const LV = {
+    en: [
+      ['First Shot', 'Drag left and right, and send your bullets through the multiplier gates'],
+      ['Choose Wisely', 'Blue gates grow your army, red gates shrink it. Shoot a number to raise it'],
+      ['Golden Gun', 'Shoot the weapon stand until its counter hits zero'],
+      ['Soldier Train', 'Run through the +1 gates and build the biggest army'],
+      ['Buzzsaws', 'The saw cuts your soldiers. Dodge it'],
+      ['Red Flood', 'A huge army is coming. Use the moving multiplier gates'],
+      ['Gate 999', 'Break the golden gate and unleash a bullet storm'],
+      ['Captain Shark', 'Sea boss! Get out of the red circles'],
+      ['Quick Sand', 'Orange enemies are fast. Watch out'],
+      ['Gate Trap', 'Not every gate is your friend. Shoot a red one until it turns blue'],
+      ['Pick Your Gun', 'Shotgun or SMG? Choose smart'],
+      ['Rolling Barrels', 'Shoot the barrel apart, or slip through the gap'],
+      ['Treasure Pillars', 'Each pillar holds backup soldiers. Break it'],
+      ['Two Fronts', 'Attacks from both sides. Move fast'],
+      ['Locked Gates', 'Shoot the locks open to claim the multiplier'],
+      ['Desert Guardian', "It throws rocks. Don't stand still"],
+      ['Slippery Ground', 'The ground is ice and you slide, so plan early'],
+      ['Shield Army', 'Shield enemies soak up a lot of bullets'],
+      ['Laser Beam', 'The laser cuts through whole rows of enemies'],
+      ['Collapse', 'Mines and barrels. Watch every step'],
+      ['Ice Train', "Two soldier trains, but the enemy won't wait"],
+      ['The Storm', 'The biggest enemy storm yet'],
+      ['Saw Maze', 'Saws everywhere'],
+      ['Frost Giant', 'It drops ice on the lanes. Stay out of the red'],
+      ['First Spark', 'Fire breaks out on the ground, and walking bombs explode'],
+      ['Walking Bombs', 'Blow up a bomber in a crowd and it takes them with it'],
+      ['Fire Lane', 'Lanes catch fire one after another. Learn the rhythm'],
+      ['Minefield', 'Shoot the mines from far away before they reach you'],
+      ['Rocket Launcher', 'Rockets explode and wipe out whole groups'],
+      ['Flame Flood', 'A flood that never ends. Hold your ground'],
+      ['Trial by Fire', 'Trick gates and fire. Stay focused'],
+      ['Lava Beast', 'The fire beast sets the ground alight under you'],
+      ['City Lights', 'Laser fences switch on and off'],
+      ['Laser Grid', 'Slip through the gaps at the right moment'],
+      ['The Arsenal', 'Every weapon is here. Grab the strongest'],
+      ['Steel Army', 'Giants and shields. You need serious firepower'],
+      ['Numbers Game', 'Do the math. One mistake costs you the army'],
+      ['Last March', 'Every enemy type at once'],
+      ['Legendary Gate', 'Open the 999 before they reach you'],
+      ['Mecha Titan', 'The final battle! Break the shield, then the Titan']
+    ],
+    ar: [
+      ['أول طلقة', 'اسحب صباعك يمين وشمال وعدّي طلقاتك من بوابات المضاعفة'],
+      ['اختار صح', 'البوابة الزرقا تزوّد جيشك والحمرا تقلله. اضرب الرقم عشان يكبر'],
+      ['السلاح الذهبي', 'اضرب قاعدة السلاح لحد ما العداد يوصل صفر'],
+      ['قطار الجنود', 'امشي على بوابات +1 وجمّع أكبر جيش'],
+      ['المناشير', 'المنشار بيقطع جنودك.. اهرب منه'],
+      ['الطوفان الأحمر', 'جيش ضخم جاي.. استغل بوابات المضاعفة المتحركة'],
+      ['بوابة ٩٩٩', 'اكسر البوابة الذهبية وشوف عاصفة الطلقات'],
+      ['كابتن القرش', 'زعيم البحر! اهرب من الدواير الحمرا'],
+      ['رمال سريعة', 'العدو البرتقاني سريع.. خلي بالك'],
+      ['فخ البوابات', 'مش كل بوابة صاحبتك. اضرب الحمرا لحد ما تزرق'],
+      ['اختار سلاحك', 'خرطوش ولا رشاش؟ اختار بذكاء'],
+      ['البراميل المتدحرجة', 'كسّر البرميل بالرصاص أو عدّي من الفتحة'],
+      ['عمدان الكنز', 'العمود جواه جنود مساعدين.. كسّره'],
+      ['جبهتين', 'الهجوم من الناحيتين.. اتحرك بسرعة'],
+      ['البوابات المقفولة', 'افتح الأقفال بالرصاص عشان تاخد المضاعفة'],
+      ['حارس الصحراء', 'بيرمي صخور.. ماتقفش في مكانك'],
+      ['أرض زلقة', 'الأرض تلج.. الحركة بتزحلق، خطط بدري'],
+      ['جيش الدروع', 'العدو اللي شايل درع عايز رصاص كتير'],
+      ['شعاع الليزر', 'الليزر بيخترق صفوف العدو كلها'],
+      ['الانهيار', 'ألغام وبراميل.. كل خطوة بحساب'],
+      ['قطر الجليد', 'قطرين من الجنود.. بس العدو مش هيستناك'],
+      ['العاصفة', 'أكبر عاصفة أعداء لحد دلوقتي'],
+      ['متاهة المناشير', 'المناشير في كل حتة'],
+      ['عملاق الثلج', 'بينزل جليد على الممرات.. اهرب من الأحمر'],
+      ['أول شرارة', 'النار بتولع على الأرض.. والقنابل الماشية بتنفجر'],
+      ['قنابل ماشية', 'فجّر القنبلة وسط زمايلها وهي تخلص عليهم'],
+      ['ممر النار', 'ممرات بتولع ورا بعض.. احفظ الإيقاع'],
+      ['حقل الألغام', 'اضرب الألغام من بعيد قبل ما توصلك'],
+      ['القاذف', 'القاذف بينفجر ويمسح مجموعة كاملة'],
+      ['طوفان اللهب', 'طوفان لا بيخلص.. ثبّت نفسك'],
+      ['اختبار النار', 'بوابات خداعة ونار.. ركّز'],
+      ['وحش البركان', 'وحش النار بيولّع الأرض تحتك'],
+      ['أضواء المدينة', 'حواجز الليزر بتشتغل وتطفي'],
+      ['شبكة الليزر', 'عدّي من الفتحات في الوقت الصح'],
+      ['الترسانة', 'كل الأسلحة قدامك.. الحق أقواها'],
+      ['جيش الفولاذ', 'عمالقة ودروع.. محتاج قوة نار عالية'],
+      ['لعبة الأرقام', 'احسبها صح.. غلطة واحدة تخسرك الجيش'],
+      ['الزحف الأخير', 'كل أنواع العدو مع بعض'],
+      ['البوابة الأسطورية', 'افتح ٩٩٩ قبل ما يوصلوا ليك'],
+      ['التيتان الآلي', 'المعركة الأخيرة! اكسر الدرع وبعدين التيتان']
+    ]
+  };
+  /* eight level names per biome for everything past level 40; the last slot is the boss */
+  const BIOME_LV = {
+    en: [
+      [['Salt Spray', 'Gates first, then the horde'], ['Deep Current', 'Waves from both ends of the deck'], ['Riptide', 'Saws and mines under a fast current'], ['Wreck Line', 'Barrels roll with the swell'], ['Harbour Fire', 'Fire lanes cut the deck in half'], ['Sunken Guns', 'A weapon stand is worth the detour'], ['Storm Surge', 'Everything the sea has'], ['', '']],
+      [['Dune Shift', 'The sand moves under your feet'], ['Scorpion Run', 'Fast enemies and a narrow lane'], ['Mirage Gates', 'Some gates are not what they look like'], ['Quicksand', 'Slow ground, heavy horde'], ['Sun Hammer', 'Crushers hammer the lanes'], ['Temple Loot', 'Pillars full of backup soldiers'], ['Sandstorm', 'Everything the desert has'], ['', '']],
+      [['Frostbite', 'The deck is ice, so plan early'], ['Glass Lake', 'Shields and saws on a slippery deck'], ['Avalanche', 'A wall of enemies rolls at you'], ['Whiteout', 'You only see what is close'], ['Ice Teeth', 'Spike plates rise in a row'], ['Frozen Vault', 'Break the vault, take the squad'], ['Sleet Storm', 'Everything the ice has'], ['', '']],
+      [['Ash Fall', 'Bombers everywhere'], ['Magma Vein', 'Fire lanes open without warning'], ['Cinder Run', 'Keep moving or burn'], ['Ember Gates', 'Gates under fire'], ['Firestorm', 'The whole deck catches'], ['Molten Gate', 'The 999 gate, and it is guarded'], ['Inferno', 'Everything the fire has'], ['', '']],
+      [['Grid Lock', 'Laser fences switch on and off'], ['Chrome Run', 'Snipers lock your lane'], ['Data Surge', 'Magnets drag you off course'], ['Laser Mesh', 'Thread the beams'], ['Night Market', 'Weapon stands and traps'], ['Power Core', 'Break the barrier before it blocks you'], ['Overclock', 'Everything the city has'], ['', '']]
+    ],
+    ar: [
+      [['رشة الملح', 'بوابات الأول وبعدين الحشد'], ['تيار عميق', 'موجات من ناحيتين'], ['التيار العكسي', 'مناشير وألغام تحت تيار سريع'], ['خط الحطام', 'براميل بتتدحرج مع الموج'], ['حريق المينا', 'ممرات نار بتقطع الجسر'], ['مدافع غارقة', 'قاعدة سلاح تستاهل اللفة'], ['عاصفة المد', 'كل حاجة في البحر'], ['', '']],
+      [['زحزحة الرمال', 'الرمل بيتحرك تحت رجلك'], ['جري العقارب', 'أعداء سريعة وممر ضيق'], ['بوابات السراب', 'مش كل بوابة زي ما بتبان'], ['رمال متحركة', 'أرض بطيئة وحشد تقيل'], ['مطرقة الشمس', 'كباسات بتدق على الممرات'], ['غنيمة المعبد', 'عمدان مليانة جنود'], ['عاصفة رملية', 'كل حاجة في الصحرا'], ['', '']],
+      [['قضمة الصقيع', 'الجسر تلج.. خطط بدري'], ['البحيرة الزجاج', 'دروع ومناشير على أرض زلقة'], ['انهيار الجليد', 'حيطة أعداء جاية عليك'], ['العاصفة البيضا', 'مش شايف غير اللي قريب'], ['أسنان الجليد', 'ألواح مسامير بتطلع ورا بعض'], ['الخزنة المتجمدة', 'اكسر الخزنة وخد الجنود'], ['عاصفة الثلج', 'كل حاجة في الجليد'], ['', '']],
+      [['سقوط الرماد', 'قنابل ماشية في كل حتة'], ['عرق الماجما', 'ممرات نار بتفتح من غير إنذار'], ['جري الجمر', 'اتحرك أو اتحرق'], ['بوابات الجمر', 'بوابات وسط النار'], ['عاصفة النار', 'الجسر كله بيولع'], ['البوابة المنصهرة', 'بوابة ٩٩٩ ومعاها حراسة'], ['الجحيم', 'كل حاجة في النار'], ['', '']],
+      [['قفل الشبكة', 'حواجز ليزر بتشتغل وتطفي'], ['جري الكروم', 'قناصة بتقفل على ممرك'], ['موجة بيانات', 'مغناطيسات بتشدك'], ['شبكة الليزر', 'عدّي بين الأشعة'], ['سوق الليل', 'قواعد سلاح وفخاخ'], ['قلب الطاقة', 'اكسر الحاجز قبل ما يسد عليك'], ['أوفركلوك', 'كل حاجة في المدينة'], ['', '']]
+    ]
+  };
+  /* the level where each new thing shows up gets its own card */
+  const INTRO_MOB = { 44: 'spitter', 58: 'jumper', 76: 'warden', 96: 'splitter', 120: 'phaser' };
+  const INTRO_HAZ = { 52: 'press', 68: 'sniper', 88: 'magnet', 108: 'spikes', 132: 'wall' };
+  let lang = 'en';
+  const t = (key, ...a) => { const v = TEXT[lang][key]; return typeof v === 'function' ? v(...a) : v; };
+  return {
+    set(l) { lang = l === 'ar' ? 'ar' : 'en'; },
+    get lang() { return lang; },
+    get dir() { return lang === 'ar' ? 'rtl' : 'ltr'; },
+    t,
+    world: i => NAMES[lang].worlds[i % 5][Math.floor(i / 5)] || NAMES[lang].worlds[i % 5][0],
+    boss: i => NAMES[lang].bosses[i % 5][Math.floor(i / 5)] || NAMES[lang].bosses[i % 5][0],
+    weapon: k => NAMES[lang].weapons[k],
+    up: k => NAMES[lang].ups[k], skin: k => NAMES[lang].skins[k], color: k => NAMES[lang].colors[k],
+    level: i => {
+      if (i < LV[lang].length) return LV[lang][i];
+      if (INTRO_MOB[i]) return TEXT[lang].mobs[INTRO_MOB[i]];
+      if (INTRO_HAZ[i]) return TEXT[lang].hazs[INTRO_HAZ[i]];
+      const biome = Math.floor(i / 8) % 5, slot = i % 8;
+      if (slot === 7) return [I18N.boss(Math.floor(i / 8)), lang === 'ar' ? 'الزعيم! خد بالك من هجماته' : 'The boss of this world. Read its attacks'];
+      return BIOME_LV[lang][biome][slot];
+    }
+  };
+})();
+
+/* ---------- tiny instanced WebGL2 renderer ---------- */
+const R = (() => {
+  let gl, cv;
+  const P = {};
+  const VS_MESH = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec3 aCol;
+  layout(location=3) in vec4 aAnim;
+  layout(location=4) in vec3 iPos; layout(location=5) in vec3 iScl; layout(location=6) in vec3 iRot;
+  layout(location=7) in vec3 iPar; layout(location=8) in vec3 iTint;
+  uniform mat4 uVP;
+  out vec3 vN; out vec3 vC; out vec3 vW; out vec3 vFx;
+  mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0., 0.,c,s, 0.,-s,c);}
+  mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s, 0.,1.,0., s,0.,c);}
+  mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0., -s,c,0., 0.,0.,1.);}
+  void main(){
+    vec3 p=aPos, n=aNrm; float limb=aAnim.x;
+    if(limb>0.5){
+      float s=sin(iPar.x)*iPar.z, a=0.;
+      if(limb<1.5) a=s*0.8; else if(limb<2.5) a=-s*0.8; else if(limb<3.5) a=-s*0.45; else a=s*0.45;
+      mat3 m=rx(a); p.y-=aAnim.y; p=m*p; p.y+=aAnim.y; n=m*n;
+    }
+    p.y+=abs(cos(iPar.x))*0.07*iPar.z;
+    mat3 M=ry(iRot.y)*rx(iRot.x)*rz(iRot.z);
+    p=M*(p*iScl)+iPos;
+    vN=M*(n/max(iScl,vec3(0.0001))); vC=aCol*iTint; vW=p; vFx=vec3(aAnim.z,aAnim.w,iPar.y);
+    gl_Position=uVP*vec4(p,1.);
+  }`;
+  const FS_MESH = `#version 300 es
+  precision highp float;
+  in vec3 vN; in vec3 vC; in vec3 vW; in vec3 vFx;
+  uniform vec3 uSun,uSunCol,uSky,uGnd,uEye,uFog; uniform vec2 uFogR; uniform float uAlpha;
+  out vec4 o;
+  void main(){
+    vec3 N=normalize(vN), V=normalize(uEye-vW);
+    float d=max(dot(N,uSun),0.);
+    vec3 c=vC*(mix(uGnd,uSky,N.y*.5+.5)+uSunCol*d);
+    vec3 H=normalize(uSun+V);
+    c+=pow(max(dot(N,H),0.),40.)*vFx.x*uSunCol*.75;
+    c+=pow(1.-max(dot(N,V),0.),3.)*vFx.x*.45*uSky;
+    c=mix(c,vC*1.3,vFx.y);
+    c=mix(c,vec3(1.),vFx.z);
+    c=mix(c,uFog,smoothstep(uFogR.x,uFogR.y,length(uEye-vW)));
+    o=vec4(c,uAlpha);
+  }`;
+  const VS_FULL = `#version 300 es
+  precision highp float; out vec2 vUv;
+  void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2); vUv=p*2.-1.; gl_Position=vec4(p*2.-1.,0.,1.); }`;
+  const NOISE = `
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*n2(p);p*=2.03;w*=.5;}return a;}`;
+  /* background: sky above the horizon, sea / sand / lava / city below (ray-plane) */
+  const FS_BG = `#version 300 es
+  precision highp float; in vec2 vUv; out vec4 o;
+  uniform vec3 uEye,uF,uR,uU; uniform float uTime,uScroll; uniform int uTheme;
+  uniform vec3 uTop,uHor,uA,uB,uSun;
+  ${NOISE}
+  void main(){
+    vec3 d=normalize(uF+uR*vUv.x+uU*vUv.y);
+    vec3 col;
+    if(d.y>-0.004){
+      float t=clamp(d.y*4.,0.,1.);
+      col=mix(uHor,uTop,pow(t,.7));
+      vec2 sp=vec2(atan(d.x,-d.z)*3.,d.y*14.);
+      if(uTheme==4){ vec2 g=floor(sp*14.); float s=step(.985,h(g)); col+=s*(.5+.5*sin(uTime*2.+h(g+3.)*20.));
+        float bx=floor(sp.x*3.); float bh=h(vec2(bx,7.))*.09+.015;
+        if(d.y<bh){ col=vec3(.05,.04,.13); vec2 w=floor(vec2(sp.x*24.,d.y*520.)); if(h(w)>.8) col=mix(vec3(1.,.3,.8),vec3(.2,.9,1.),h(w+1.))*.85; } }
+      else { float c=smoothstep(.52,.85,fbm(sp*vec2(.8,1.3)+vec2(uTime*.02,0.)));
+        col=mix(col,vec3(1.),c*(uTheme==3?.12:.75)*smoothstep(0.,.05,d.y));
+        float s=max(dot(d,normalize(vec3(-.3,.09,-1.))),0.); col+=pow(s,900.)*1.2+pow(s,60.)*.35; }
+    } else {
+      float t=(uEye.y+9.)/(-d.y); vec3 p=uEye+d*t; vec2 q=p.xz+vec2(0.,-uScroll*.55);
+      if(uTheme==0||uTheme==2){
+        float w=fbm(q*.16+vec2(uTime*.18,uTime*.1))+fbm(q*.5-vec2(uTime*.3,0.))*.45;
+        col=mix(uA,uB,smoothstep(.45,1.05,w));
+        float sp=n2(q*2.6+uTime*.9)*n2(q*3.1-uTime*.7);
+        col+=smoothstep(.62,.8,sp)*.9;
+        if(uTheme==2){ float ice=fbm(q*.09+4.); col=mix(col,vec3(.9,.96,1.),smoothstep(.56,.6,ice)); col-=smoothstep(.52,.56,ice)*(1.-smoothstep(.56,.6,ice))*.18; }
+      } else if(uTheme==1){
+        float w=fbm(q*.07); float r=sin((q.x*.55+q.y*.18+w*9.))*.5+.5;
+        col=mix(uA,uB,w*.9+r*.18);
+      } else if(uTheme==3){
+        vec2 f=q*.14+vec2(fbm(q*.09+uTime*.06),fbm(q*.09-uTime*.05))*2.4;
+        float w=fbm(f); float crack=smoothstep(.09,.0,abs(w-.5));
+        col=mix(uA,uB,smoothstep(.4,.66,w)); col+=vec3(1.,.7,.15)*crack*(.75+.25*sin(uTime*3.+q.x));
+      } else {
+        vec2 g=abs(fract(q*.22)-.5); float l=smoothstep(.46,.5,max(g.x,g.y));
+        col=uA+l*mix(vec3(.9,.15,.8),vec3(.1,.8,1.),.5+.5*sin(q.y*.08+uTime))*.8;
+      }
+      col=mix(col,uHor,smoothstep(60.,260.,t));
+    }
+    o=vec4(col,1.);
+  }`;
+  const VS_DECK = `#version 300 es
+  precision highp float; layout(location=0) in vec3 aPos; uniform mat4 uVP; out vec3 vW;
+  void main(){ vW=aPos; gl_Position=uVP*vec4(aPos,1.); }`;
+  const FS_DECK = `#version 300 es
+  precision highp float; in vec3 vW; out vec4 o;
+  uniform float uScroll,uTime; uniform int uTheme; uniform vec3 uA,uB,uFog,uEye,uLight; uniform vec2 uFogR;
+  ${NOISE}
+  void main(){
+    vec2 q=vec2(vW.x, -vW.z+uScroll);
+    vec3 col=uA;
+    if(uTheme==1){ vec2 s=q*vec2(.62,.8); s.x+=mod(floor(s.y),2.)*.5; vec2 f=fract(s);
+      float e=step(.03,f.x)*step(.05,f.y); col=mix(uB,uA*(.92+.14*h(floor(s))),e); }
+    else if(uTheme==2){ float pl=fract(q.y*.75); col=uA*(.9+.16*h(vec2(floor(q.y*.75),2.)))*(.94+.12*n2(q*vec2(1.2,9.)));
+      col=mix(uB,col,step(.05,pl)); float sn=fbm(q*.55); col=mix(col,vec3(.95,.98,1.),smoothstep(.55,.68,sn+abs(vW.x)*.028)); }
+    else if(uTheme==3){ vec2 s=q*.5; vec2 f=fract(s+vec2(n2(q*.8),n2(q*.8+5.))*.25);
+      float e=step(.04,f.x)*step(.04,f.y); col=uA*(.85+.3*n2(q*3.)); col=mix(uB*(1.+.3*sin(uTime*3.+q.y)),col,e); }
+    else if(uTheme==4){ vec2 s=q*.4; vec2 f=fract(s); float e=step(.025,f.x)*step(.025,f.y); col=uA*(.9+.2*h(floor(s)));
+      col=mix(uB,col,e); float ed=smoothstep(.16,.0,abs(abs(vW.x)-4.7)); col+=vec3(.1,.85,1.)*ed; }
+    else { vec2 s=q*vec2(.2,.16); vec2 f=fract(s); float e=step(.008,f.x)*step(.008,f.y);
+      col=uA*(.97+.05*n2(q*4.)+.02*h(floor(s))); col=mix(uB,col,e); }
+    col*=uLight;
+    col*=1.-smoothstep(4.3,5.2,abs(vW.x))*.18;
+    col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,length(uEye-vW)));
+    o=vec4(col,1.);
+  }`;
+  const VS_QUAD = `#version 300 es
+  precision highp float; uniform mat4 uVP; uniform vec3 uC,uX,uY; out vec2 vUv;
+  void main(){ vec2 p=vec2(gl_VertexID&1, gl_VertexID>>1); vUv=vec2(p.x,1.-p.y);
+    vec3 w=uC+uX*(p.x-.5)+uY*(p.y-.5); gl_Position=uVP*vec4(w,1.); }`;
+  const FS_QUAD = `#version 300 es
+  precision highp float; in vec2 vUv; uniform sampler2D uTex; uniform float uAlpha,uFlash; out vec4 o;
+  void main(){ vec4 c=texture(uTex,vUv); c.rgb=mix(c.rgb,vec3(c.a),uFlash); o=c*uAlpha; if(o.a<.01) discard; }`;
+
+  function compile(vs, fs) {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+    return { p, u };
+  }
+
+  const STRIDE = 15;
+  let meshes = [];
+  class Mesh {
+    constructor(geo, cap, opt = {}) {
+      this.cap = cap; this.n = 0; this.data = new Float32Array(cap * STRIDE);
+      this.alpha = opt.alpha ?? 1; this.additive = !!opt.additive;
+      this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(geo.v), gl.STATIC_DRAW);
+      const S = 13 * 4;
+      [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 4, 36]].forEach(([l, c, off]) => {
+        gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, S, off);
+      });
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(geo.i), gl.STATIC_DRAW);
+      this.count = geo.i.length;
+      this.ibuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.ibuf);
+      gl.bufferData(gl.ARRAY_BUFFER, this.data.byteLength, gl.DYNAMIC_DRAW);
+      for (let k = 0; k < 5; k++) {
+        gl.enableVertexAttribArray(4 + k);
+        gl.vertexAttribPointer(4 + k, 3, gl.FLOAT, false, STRIDE * 4, k * 12);
+        gl.vertexAttribDivisor(4 + k, 1);
+      }
+      gl.bindVertexArray(null);
+      meshes.push(this);
+    }
+    add(x, y, z, s = 1, ry = 0, phase = 0, walk = 0, flash = 0, tint) {
+      return this.addX(x, y, z, s, s, s, 0, ry, 0, phase, flash, walk, tint);
+    }
+    addX(x, y, z, sx, sy, sz, rx, ry, rz, phase = 0, flash = 0, walk = 0, tint) {
+      if (this.n >= this.cap) return;
+      const d = this.data; let o = this.n++ * STRIDE;
+      d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = sx; d[o + 4] = sy; d[o + 5] = sz;
+      d[o + 6] = rx; d[o + 7] = ry; d[o + 8] = rz; d[o + 9] = phase; d[o + 10] = flash; d[o + 11] = walk;
+      if (tint) { d[o + 12] = tint[0]; d[o + 13] = tint[1]; d[o + 14] = tint[2]; }
+      else { d[o + 12] = 1; d[o + 13] = 1; d[o + 14] = 1; }
+    }
+    draw() {
+      if (!this.n) return;
+      gl.bindVertexArray(this.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.ibuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data, 0, this.n * STRIDE);
+      gl.drawElementsInstanced(gl.TRIANGLES, this.count, gl.UNSIGNED_INT, 0, this.n);
+    }
+  }
+
+  /* camera */
+  const cam = { eye: [0, 17.5, 12.5], target: [0, 0, -9.5], f: [0, 0, -1], r: [1, 0, 0], u: [0, 1, 0], tanX: .3, tanY: .6, custom: null, vp: new Float32Array(16), w: 1, h: 1, shake: 0 };
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let eyeNow = [0, 14, 12];
+  function updateCamera(time) {
+    const asp = cam.w / cam.h;
+    const needX = 5.4 / 20.67;
+    /* wide screens zoom in a little and aim closer so the lane does not turn into a thin strip */
+    const wide = Math.min(1, Math.max(0, (asp - .7) / .6));
+    cam.tanY = Math.max(needX / asp, Math.tan((25 - 2.5 * wide) * Math.PI / 180));
+    cam.tanY = Math.min(cam.tanY, Math.tan(37 * Math.PI / 180));
+    cam.target[2] = -9.5 + 2.3 * wide + (cam.attract ? 3.6 : 0);
+    /* custom = close-up camera used by the shop, with a lens shift (sx, sy) to place the subject on screen */
+    const own = cam.custom;
+    if (own) cam.tanY = own.tanY;
+    cam.tanX = cam.tanY * asp;
+    const sh = own ? 0 : cam.shake;
+    const eye = own ? own.eye : cam.eye;
+    eyeNow = [eye[0] + Math.sin(time * 71) * sh, eye[1] + Math.cos(time * 93) * sh, eye[2]];
+    const f = norm(sub(own ? own.target : cam.target, eye)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
+    cam.f = f; cam.r = r; cam.u = u;
+    const e = eyeNow, near = 1, far = 400;
+    const sx = 1 / cam.tanX, sy = 1 / cam.tanY, A = -(far + near) / (far - near), B = -2 * far * near / (far - near);
+    const m = cam.vp;
+    const er = dot(r, e), eu = dot(u, e), ef = dot(f, e);
+    m[0] = r[0] * sx; m[4] = r[1] * sx; m[8] = r[2] * sx; m[12] = -er * sx;
+    m[1] = u[0] * sy; m[5] = u[1] * sy; m[9] = u[2] * sy; m[13] = -eu * sy;
+    m[2] = -f[0] * A; m[6] = -f[1] * A; m[10] = -f[2] * A; m[14] = ef * A + B;
+    m[3] = f[0]; m[7] = f[1]; m[11] = f[2]; m[15] = -ef;
+    if (own) for (const c of [0, 4, 8, 12]) { m[c] += own.sx * m[c + 3]; m[c + 1] += own.sy * m[c + 3]; }
+  }
+  function project(x, y, z) {
+    const m = cam.vp;
+    const w = m[3] * x + m[7] * y + m[11] * z + m[15];
+    if (w <= 0.1) return null;
+    const px = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, py = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+    return { x: (px * .5 + .5) * cam.w, y: (.5 - py * .5) * cam.h, k: cam.h / (2 * cam.tanY * w) };
+  }
+
+  let deckVAO, theme;
+  function init(canvas) {
+    cv = canvas;
+    gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) return false;
+    P.mesh = compile(VS_MESH, FS_MESH);
+    P.bg = compile(VS_FULL, FS_BG);
+    P.deck = compile(VS_DECK, FS_DECK);
+    P.quad = compile(VS_QUAD, FS_QUAD);
+    deckVAO = gl.createVertexArray(); gl.bindVertexArray(deckVAO);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-5.2, 0, 14, 5.2, 0, 14, -5.2, 0, -120, 5.2, 0, -120]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+    return true;
+  }
+  function resize(cssW, cssH, dpr) {
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    cam.w = cssW; cam.h = cssH;
+  }
+
+  /* text / panel textures */
+  const texCache = new Map();
+  function texture(key, w, h, paint) {
+    let t = texCache.get(key);
+    if (t) { texCache.delete(key); texCache.set(key, t); return t; }
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    paint(c.getContext('2d'), w, h);
+    t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    texCache.set(key, t);
+    if (texCache.size > 160) { const [k, old] = texCache.entries().next().value; gl.deleteTexture(old); texCache.delete(k); }
+    return t;
+  }
+  function clearTextures() { for (const t of texCache.values()) gl.deleteTexture(t); texCache.clear(); }
+
+  let quads = [];
+  /* upright quad facing the camera; flat=true lays it on the deck */
+  function quad(tex, x, y, z, w, h, alpha = 1, flash = 0, flat = false) { quads.push({ tex, x, y, z, w, h, alpha, flash, flat }); }
+
+  function begin() { for (const m of meshes) m.n = 0; quads.length = 0; }
+
+  function end(th, time, scroll) {
+    theme = th;
+    updateCamera(time);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    let p = P.bg; gl.useProgram(p.p); gl.bindVertexArray(null);
+    /* the backdrop is pitched flatter than the game camera so a strip of sky and horizon stays in view */
+    const bp = Math.atan(.73 * cam.tanY), hd = norm([cam.f[0], 0, cam.f[2]]);
+    const bf = [hd[0] * Math.cos(bp), -Math.sin(bp), hd[2] * Math.cos(bp)], bu = cross(cam.r, bf);
+    const R3 = cam.r.map(v => v * cam.tanX), U3 = bu.map(v => v * cam.tanY);
+    const own = cam.custom, F3 = own ? bf.map((v, i) => v - R3[i] * own.sx - U3[i] * own.sy) : bf;
+    gl.uniform3fv(p.u.uEye, eyeNow); gl.uniform3fv(p.u.uF, F3); gl.uniform3fv(p.u.uR, R3); gl.uniform3fv(p.u.uU, U3);
+    gl.uniform1f(p.u.uTime, time); gl.uniform1f(p.u.uScroll, scroll); gl.uniform1i(p.u.uTheme, th.id);
+    gl.uniform3fv(p.u.uTop, th.skyTop); gl.uniform3fv(p.u.uHor, th.horizon); gl.uniform3fv(p.u.uA, th.seaA); gl.uniform3fv(p.u.uB, th.seaB);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+    p = P.deck; gl.useProgram(p.p); gl.bindVertexArray(deckVAO);
+    gl.uniformMatrix4fv(p.u.uVP, false, cam.vp); gl.uniform1f(p.u.uScroll, scroll); gl.uniform1f(p.u.uTime, time);
+    gl.uniform1i(p.u.uTheme, th.id); gl.uniform3fv(p.u.uA, th.deckA); gl.uniform3fv(p.u.uB, th.deckB); gl.uniform3fv(p.u.uLight, th.light);
+    gl.uniform3fv(p.u.uFog, th.horizon); gl.uniform3fv(p.u.uEye, eyeNow); gl.uniform2fv(p.u.uFogR, th.fog);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    p = P.mesh; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(p.u.uVP, false, cam.vp);
+    gl.uniform3fv(p.u.uSun, norm(th.sunDir)); gl.uniform3fv(p.u.uSunCol, th.sunCol); gl.uniform3fv(p.u.uSky, th.ambSky); gl.uniform3fv(p.u.uGnd, th.ambGnd);
+    gl.uniform3fv(p.u.uEye, eyeNow); gl.uniform3fv(p.u.uFog, th.horizon); gl.uniform2fv(p.u.uFogR, th.fog);
+    gl.uniform1f(p.u.uAlpha, 1);
+    for (const m of meshes) if (m.alpha === 1 && !m.additive) m.draw();
+
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    for (const m of meshes) if (m.alpha < 1 && !m.additive) { gl.uniform1f(p.u.uAlpha, m.alpha); m.draw(); }
+
+    p = P.quad; gl.useProgram(p.p); gl.bindVertexArray(null);
+    gl.uniformMatrix4fv(p.u.uVP, false, cam.vp); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    quads.sort((a, b) => a.z - b.z);
+    for (const q of quads) {
+      gl.bindTexture(gl.TEXTURE_2D, q.tex);
+      gl.uniform3f(p.u.uC, q.x, q.y, q.z); gl.uniform3f(p.u.uX, q.w, 0, 0);
+      if (q.flat) gl.uniform3f(p.u.uY, 0, 0, -q.h); else gl.uniform3f(p.u.uY, 0, q.h, 0);
+      gl.uniform1f(p.u.uAlpha, q.alpha); gl.uniform1f(p.u.uFlash, q.flash);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    p = P.mesh; gl.useProgram(p.p); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    for (const m of meshes) if (m.additive) { gl.uniform1f(p.u.uAlpha, m.alpha); m.draw(); }
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  }
+
+  return { init, resize, Mesh, begin, end, quad, texture, clearTextures, project, cam, updateCamera };
+})();
+
+/* ---------- procedural low-poly models ---------- */
+const M = (() => {
+  const hex = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+
+  class Geo {
+    constructor() { this.v = []; this.i = []; this.base = 0; }
+    vert(p, n, c, o) {
+      this.v.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], o.limb || 0, o.pivot || 0, o.gloss ?? .25, o.emis || 0);
+      return this.base++;
+    }
+    xf(p, n, c, o) {
+      if (o.rot) {
+        const [a, b, d] = o.rot;
+        const R = v => {
+          let [x, y, z] = v, t;
+          t = x * Math.cos(d) - y * Math.sin(d); y = x * Math.sin(d) + y * Math.cos(d); x = t;
+          t = y * Math.cos(a) - z * Math.sin(a); z = y * Math.sin(a) + z * Math.cos(a); y = t;
+          t = x * Math.cos(b) + z * Math.sin(b); z = -x * Math.sin(b) + z * Math.cos(b); x = t;
+          return [x, y, z];
+        };
+        p = R(p); n = R(n);
+      }
+      return [[p[0] + c[0], p[1] + c[1], p[2] + c[2]], n];
+    }
+    /* superellipsoid: e=1 sphere, e->0 box */
+    se(c, r, col, o = {}) {
+      const e1 = o.e1 ?? o.e ?? 1, e2 = o.e2 ?? o.e ?? 1, seg = o.seg || 12, rings = o.rings || 8;
+      const v0 = o.half ? 0 : -Math.PI / 2, k = hex(col);
+      const pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+      const start = this.base;
+      for (let j = 0; j <= rings; j++) {
+        const v = v0 + (Math.PI / 2 - v0) * j / rings;
+        const cv = Math.cos(v), sv = Math.sin(v);
+        for (let i = 0; i <= seg; i++) {
+          const u = i / seg * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
+          const p = [r[0] * pw(cv, e1) * pw(cu, e2), r[1] * pw(sv, e1), r[2] * pw(cv, e1) * pw(su, e2)];
+          let n = [pw(cv, 2 - e1) * pw(cu, 2 - e2) / r[0], pw(sv, 2 - e1) / r[1], pw(cv, 2 - e1) * pw(su, 2 - e2) / r[2]];
+          const l = Math.hypot(...n) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
+          const [P, N] = this.xf(p, n, c, o);
+          this.vert(P, N, k, o);
+        }
+      }
+      const w = seg + 1;
+      for (let j = 0; j < rings; j++) for (let i = 0; i < seg; i++) {
+        const a = start + j * w + i;
+        this.i.push(a, a + w, a + 1, a + 1, a + w, a + w + 1);
+      }
+      return this;
+    }
+    sphere(c, r, col, o = {}) { return this.se(c, typeof r === 'number' ? [r, r, r] : r, col, o); }
+    box(c, s, col, o = {}) {
+      const k = hex(col), h = [s[0] / 2, s[1] / 2, s[2] / 2];
+      for (const [n, a, b] of [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]]) {
+        const q = [];
+        for (const [sa, sb] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+          const p = [0, 1, 2].map(i => (n[i] + a[i] * sa + b[i] * sb) * h[i]);
+          const [P, N] = this.xf(p, n, c, o); q.push(this.vert(P, N, k, o));
+        }
+        this.i.push(q[0], q[1], q[2], q[0], q[2], q[3]);
+      }
+      return this;
+    }
+    /* tapered tube between two points, with end caps */
+    cyl(p0, p1, r0, r1, col, o = {}) {
+      const k = hex(col), seg = o.seg || 10;
+      const ax = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+      const L = Math.hypot(...ax) || 1, a = ax.map(v => v / L);
+      let t = Math.abs(a[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+      let u = [a[1] * t[2] - a[2] * t[1], a[2] * t[0] - a[0] * t[2], a[0] * t[1] - a[1] * t[0]];
+      const ul = Math.hypot(...u); u = u.map(v => v / ul);
+      const w = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]];
+      const slope = (r0 - r1) / L;
+      const ring = (p, r, nrm) => {
+        const ids = [];
+        for (let i = 0; i <= seg; i++) {
+          const th = i / seg * Math.PI * 2;
+          const d = [0, 1, 2].map(j => u[j] * Math.cos(th) + w[j] * Math.sin(th));
+          let n = nrm || [0, 1, 2].map(j => d[j] + a[j] * slope);
+          const l = Math.hypot(...n); n = n.map(v => v / l);
+          ids.push(this.vert([p[0] + d[0] * r, p[1] + d[1] * r, p[2] + d[2] * r], n, k, o));
+        }
+        return ids;
+      };
+      const A = ring(p0, r0), B = ring(p1, r1);
+      for (let i = 0; i < seg; i++) this.i.push(A[i], B[i], A[i + 1], A[i + 1], B[i], B[i + 1]);
+      for (const [p, r, nn] of [[p0, r0, a.map(v => -v)], [p1, r1, a]]) {
+        if (r < .001) continue;
+        const R2 = ring(p, r, nn), c = this.vert(p, nn, k, o);
+        for (let i = 0; i < seg; i++) this.i.push(c, R2[i], R2[i + 1]);
+      }
+      return this;
+    }
+    capsule(p0, p1, r0, r1, col, o = {}) {
+      this.cyl(p0, p1, r0, r1, col, o);
+      this.sphere(p0, r0, col, { ...o, rot: null, seg: o.seg || 8, rings: 5 });
+      this.sphere(p1, r1, col, { ...o, rot: null, seg: o.seg || 8, rings: 5 });
+      return this;
+    }
+    torus(c, R, r, col, o = {}) {
+      const k = hex(col), seg = o.seg || 18, tube = o.tube || 8, start = this.base;
+      for (let i = 0; i <= seg; i++) {
+        const u = i / seg * Math.PI * 2;
+        for (let j = 0; j <= tube; j++) {
+          const v = j / tube * Math.PI * 2;
+          const p = [(R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)];
+          const n = [Math.cos(v) * Math.cos(u), Math.sin(v), Math.cos(v) * Math.sin(u)];
+          const [P, N] = this.xf(p, n, c, o);
+          this.vert(P, N, k, o);
+        }
+      }
+      const w = tube + 1;
+      for (let i = 0; i < seg; i++) for (let j = 0; j < tube; j++) {
+        const a = start + i * w + j;
+        this.i.push(a, a + 1, a + w, a + w, a + 1, a + w + 1);
+      }
+      return this;
+    }
+  }
+  const G = () => new Geo();
+
+  /* ---- squad skins, all face -z. Same rig (limb 1/2 = legs), different outfit ---- */
+  const SKIN_TONE = 0xf6bb8c;
+  const LOOKS = {
+    hero: { leg: 0x1470f0, boot: 0x0c3f9e, top: 0xf4f6fb, strap: 0x1470f0, sleeve: 0xf4f6fb, fore: SKIN_TONE, gun: [0x2b303c, 0xc3cbdb, 0x8a5a2e] },
+    ranger: { leg: 0x4c9a3c, boot: 0x3b2a1a, top: 0x8c9e4e, strap: 0x3b2a1a, sleeve: 0x4c9a3c, fore: SKIN_TONE, gun: [0x3a4428, 0x9aa386, 0x8a5a2e] },
+    ninja: { leg: 0x2c3152, boot: 0x14172a, top: 0x2c3152, strap: null, sleeve: 0x2c3152, fore: 0x1c2038, gun: [0x14172a, 0xc3cbdb, 0xe0322d] },
+    pirate: { leg: 0x4a342a, boot: 0x1d1410, top: 0xf4efdf, strap: null, sleeve: 0xf4efdf, fore: SKIN_TONE, gun: [0x6b4428, 0xd9a441, 0x3d2616] },
+    astronaut: { leg: 0xeef1f9, boot: 0xff8a1a, top: 0xf6f8ff, strap: 0xff8a1a, sleeve: 0xf6f8ff, fore: 0xe4e8f4, hand: 0xff8a1a, gun: [0xe8ecf6, 0xff8a1a, 0x59637d] },
+    robot: { leg: 0x8e99b3, boot: 0x3f475e, top: 0xc6cfe2, strap: null, sleeve: 0xc6cfe2, fore: 0x6a748f, hand: 0x3f475e, gun: [0x3f475e, 0x35e6ff, 0x6a748f] },
+    knight: { leg: 0x9aa3b8, boot: 0x4e566b, top: 0xccd3e0, strap: null, sleeve: 0xb9c1d2, fore: 0x8a93a8, hand: 0x4e566b, gun: [0x4e566b, 0xe4e9f4, 0xa8201f] },
+    king: { leg: 0x6a2aa8, boot: 0xc98a06, top: 0xffc21a, strap: 0xc98a06, sleeve: 0x7b2cbf, fore: SKIN_TONE, gun: [0xe39b00, 0xffd84a, 0xa8201f] }
+  };
+  const both = f => { f(-1); f(1); };
+  const face = (g, o = {}) => {
+    g.sphere([0, 1.32, -.01], .22, o.tone || SKIN_TONE, { seg: 10, rings: 7 });
+    both(s => g.sphere([s * .075, 1.315, -.212], .032, 0x231a22, { seg: 6, rings: 4 }));
+  };
+
+  const HEAD = {
+    hero(g) {
+      face(g);
+      g.se([0, 1.39, .01], [.285, .26, .285], 0x1470f0, { half: true, gloss: 1, seg: 14, rings: 6 });
+      g.torus([0, 1.39, .01], .265, .042, 0x0c3f9e, { seg: 14, tube: 6, gloss: .8 });
+      g.se([0, 1.41, .01], [.065, .255, .292], 0xf4f6fb, { half: true, gloss: 1, seg: 8, rings: 6 });
+    },
+    ranger(g) {
+      face(g);
+      g.se([.035, 1.49, .01], [.29, .13, .27], 0x2e6b30, { half: true, gloss: .4, seg: 14, rings: 5, rot: [0, 0, 0] });
+      g.torus([0, 1.47, .0], .215, .04, 0x1f4a22, { seg: 14, tube: 6 });
+      g.sphere([.11, 1.53, -.2], .045, 0xffc21a, { seg: 6, rings: 4, gloss: 1, emis: .25 });
+    },
+    ninja(g) {
+      face(g);
+      both(s => g.sphere([s * .078, 1.318, -.218], .044, 0xffffff, { seg: 6, rings: 4, emis: .2 }));
+      both(s => g.sphere([s * .072, 1.315, -.258], .022, 0x14060a, { seg: 5, rings: 3 }));
+      g.sphere([0, 1.33, .045], .238, 0x2c3152, { seg: 12, rings: 8 });
+      g.se([0, 1.39, .0], [.25, .2, .255], 0x2c3152, { half: true, seg: 12, rings: 5 });
+      g.se([0, 1.22, -.13], [.18, .085, .12], 0x1c2038, { seg: 10, rings: 5 });
+      g.torus([0, 1.42, .005], .245, .038, 0xe0322d, { seg: 16, tube: 6 });
+      g.capsule([.02, 1.42, .26], [.18, 1.18, .46], .04, .02, 0xe0322d);
+      g.capsule([-.02, 1.42, .26], [-.1, 1.14, .44], .035, .018, 0xe0322d);
+    },
+    pirate(g) {
+      face(g);
+      g.se([0, 1.2, -.14], [.14, .11, .1], 0x4a2a16, { seg: 8, rings: 5 });
+      g.box([.078, 1.318, -.232], [.095, .08, .03], 0x14100f);
+      g.box([0, 1.375, -.22], [.34, .022, .02], 0x14100f, { rot: [0, 0, -.18] });
+      g.se([0, 1.47, .01], [.39, .045, .3], 0x1b1a22, { seg: 14, rings: 6 });
+      g.torus([0, 1.47, .01], .31, .018, 0xd9a441, { seg: 18, tube: 5, gloss: 1 });
+      g.se([0, 1.48, .02], [.23, .23, .2], 0x1b1a22, { half: true, e1: .9, seg: 12, rings: 6 });
+      g.sphere([0, 1.59, -.165], .052, 0xf4f1e6, { seg: 7, rings: 5, emis: .2 });
+      g.box([0, 1.54, -.19], [.13, .026, .02], 0xf4f1e6, { emis: .2 });
+    },
+    astronaut(g) {
+      g.sphere([0, 1.39, .02], .3, 0xf6f8ff, { seg: 16, rings: 10, gloss: 1 });
+      g.se([0, 1.38, -.17], [.215, .17, .15], 0x1a3f9c, { gloss: 1, seg: 14, rings: 8, e: .8, emis: .15 });
+      g.se([-.08, 1.43, -.305], [.045, .03, .02], 0xbfe8ff, { emis: .7, seg: 6, rings: 4 });
+      g.torus([0, 1.17, .01], .2, .042, 0xff8a1a, { seg: 16, tube: 6 });
+      both(s => g.cyl([s * .27, 1.39, .02], [s * .34, 1.39, .02], .08, .065, 0xff8a1a, { seg: 9, gloss: .8 }));
+    },
+    robot(g) {
+      g.cyl([0, 1.12, 0], [0, 1.2, 0], .09, .09, 0x3f475e, { seg: 9 });
+      g.se([0, 1.37, 0], [.27, .2, .23], 0xc6cfe2, { e: .35, gloss: 1, seg: 14, rings: 8 });
+      g.box([0, 1.37, -.232], [.38, .115, .035], 0x10172e, { gloss: 1 });
+      both(s => g.box([s * .085, 1.37, -.253], [.095, .06, .02], 0x35e6ff, { emis: .95 }));
+      g.cyl([0, 1.55, 0], [0, 1.74, 0], .022, .018, 0x3f475e, { seg: 6 });
+      g.sphere([0, 1.77, 0], .055, 0xff3d4f, { seg: 8, rings: 5, emis: .7 });
+      both(s => g.cyl([s * .26, 1.37, 0], [s * .33, 1.37, 0], .075, .06, 0x59637d, { seg: 8, gloss: 1 }));
+    },
+    knight(g) {
+      g.se([0, 1.37, 0], [.26, .28, .255], 0xccd3e0, { e: .7, gloss: 1, seg: 14, rings: 9 });
+      g.box([0, 1.36, -.252], [.32, .052, .035], 0x141a2c);
+      g.box([0, 1.26, -.24], [.04, .15, .03], 0x141a2c);
+      g.torus([0, 1.44, 0], .252, .022, 0xffc21a, { seg: 16, tube: 5, gloss: 1 });
+      [[0, 1.66, -.06, .085], [0, 1.72, .04, .105], [0, 1.71, .15, .1], [0, 1.65, .25, .085], [0, 1.55, .32, .065]].forEach(([x, y, z, r]) => g.sphere([x, y, z], r, 0xe52b32, { seg: 8, rings: 5 }));
+    },
+    king(g) {
+      face(g);
+      g.se([0, 1.19, -.13], [.15, .12, .11], 0xf2f2f6, { seg: 9, rings: 6 });
+      g.se([0, 1.265, -.21], [.12, .028, .03], 0xf2f2f6, { seg: 8, rings: 4 });
+      g.se([0, 1.39, .03], [.232, .16, .23], 0xb8732e, { half: true, seg: 12, rings: 5 });
+      g.cyl([0, 1.47, .01], [0, 1.6, .01], .2, .225, 0xffc21a, { seg: 14, gloss: 1 });
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * .205, z = .01 + Math.sin(a) * .205;
+        g.cyl([x, 1.58, z], [x * 1.12, 1.74, .01 + (z - .01) * 1.12], .055, 0, 0xffc21a, { seg: 6, gloss: 1 });
+        g.sphere([x * 1.12, 1.745, .01 + (z - .01) * 1.12], .028, i % 2 ? 0x35b8ff : 0xff3d4f, { seg: 6, rings: 4, emis: .5 });
+      }
+      g.sphere([0, 1.53, -.215], .045, 0xe5213a, { seg: 8, rings: 5, gloss: 1, emis: .4 });
+    }
+  };
+
+  const BACK = {
+    hero(g) {
+      g.se([0, .93, .24], [.19, .2, .11], 0xffc21a, { e: .5, seg: 10, rings: 6 });
+      g.box([0, 1.0, .355], [.26, .05, .02], 0xc98a06);
+    },
+    ranger(g) {
+      g.se([0, .9, .25], [.2, .22, .12], 0x9a6334, { e: .5, seg: 10, rings: 6 });
+      g.cyl([-.25, 1.16, .27], [.25, 1.16, .27], .085, .085, 0xd8c28a, { seg: 9 });
+      g.box([0, .92, .375], [.2, .09, .02], 0x6b4428);
+    },
+    ninja(g) {
+      both(s => {
+        g.capsule([-s * .24, .7, .25 + s * .012], [s * .22, 1.3, .25 + s * .012], .045, .04, 0x14172a);
+        g.capsule([s * .23, 1.31, .25 + s * .012], [s * .37, 1.52, .25 + s * .012], .034, .034, 0xe0322d);
+        g.sphere([s * .38, 1.535, .25 + s * .012], .048, 0xffc21a, { seg: 7, rings: 5, gloss: 1 });
+      });
+    },
+    pirate(g) {
+      g.cyl([0, .68, .34], [0, .92, .34], .15, .185, 0x9a6334, { seg: 11 });
+      g.cyl([0, .92, .34], [0, 1.16, .34], .185, .15, 0x9a6334, { seg: 11 });
+      g.sphere([0, 1.16, .34], [.15, .03, .15], 0x6b4428, { seg: 11, rings: 4 });
+      for (const y of [.75, 1.09]) g.torus([0, y, .34], .17, .022, 0x3a3f4c, { seg: 14, tube: 5, gloss: 1 });
+    },
+    astronaut(g) {
+      g.se([0, .96, .29], [.26, .3, .14], 0xf6f8ff, { e: .35, gloss: .7, seg: 12, rings: 7 });
+      g.box([0, 1.08, .425], [.3, .045, .02], 0xff8a1a);
+      g.box([-.08, .9, .428], [.075, .075, .02], 0x35e6ff, { emis: .9 });
+      g.box([.08, .9, .428], [.075, .075, .02], 0x57ff74, { emis: .9 });
+      g.cyl([.18, 1.2, .3], [.18, 1.45, .3], .018, .018, 0x59637d, { seg: 6 });
+      g.sphere([.18, 1.47, .3], .04, 0xff8a1a, { seg: 6, rings: 4, emis: .7 });
+    },
+    robot(g) {
+      g.box([0, .96, .25], [.3, .34, .08], 0x59637d, { gloss: 1 });
+      both(s => {
+        g.cyl([s * .15, .76, .34], [s * .15, 1.2, .34], .095, .095, 0xc6cfe2, { seg: 10, gloss: 1 });
+        g.sphere([s * .15, 1.2, .34], .095, 0xff3d4f, { seg: 10, rings: 6, gloss: 1 });
+        g.cyl([s * .15, .76, .34], [s * .15, .66, .34], .06, .085, 0x2b303c, { seg: 9 });
+        g.cyl([s * .15, .66, .34], [s * .15, .52, .34], .06, 0, 0x55d8ff, { seg: 8, emis: 1 });
+      });
+    },
+    knight(g) {
+      g.se([0, .94, .285], [.27, .33, .05], 0xd02a30, { e: .6, gloss: .9, seg: 14, rings: 8 });
+      g.box([0, .95, .34], [.075, .44, .02], 0xffc21a, { gloss: 1 });
+      g.box([0, 1.04, .342], [.36, .075, .02], 0xffc21a, { gloss: 1 });
+    },
+    king(g) {
+      g.se([0, .77, .29], [.37, .47, .045], 0x8a2fd0, { e: .35, seg: 12, rings: 8 });
+      g.box([0, .34, .3], [.72, .09, .1], 0xf6f4ee);
+      for (let i = -3; i <= 3; i++) g.box([i * .095, .34, .355], [.026, .045, .02], 0x2b2030);
+    }
+  };
+
+  const EXTRA = {
+    ranger(g) { g.box([0, .7, 0], [.56, .07, .4], 0x3b2a1a); g.box([0, .7, -.2], [.1, .07, .02], 0xffc21a, { gloss: 1 }); },
+    ninja(g) { g.torus([0, .72, 0], .235, .05, 0xe0322d, { seg: 16, tube: 6 }); g.capsule([-.14, .72, -.2], [-.2, .46, -.25], .04, .025, 0xe0322d); },
+    pirate(g) {
+      for (const y of [.84, .99, 1.12]) g.se([0, y, 0], [.33 - (y > 1.05 ? .035 : 0), .032, .232 - (y > 1.05 ? .025 : 0)], 0xd8303a, { e: .75, seg: 14, rings: 4 });
+      g.box([0, .7, 0], [.57, .09, .41], 0x2b1a12); g.box([0, .7, -.21], [.13, .1, .02], 0xffc21a, { gloss: 1 });
+    },
+    astronaut(g) { g.box([0, .93, -.215], [.2, .14, .03], 0x59637d); g.box([-.045, .945, -.235], [.045, .045, .02], 0xff3d4f, { emis: .9 }); g.box([.045, .945, -.235], [.045, .045, .02], 0x35e6ff, { emis: .9 }); },
+    robot(g) {
+      g.sphere([0, .95, -.205], [.09, .09, .05], 0x35e6ff, { seg: 10, rings: 6, emis: .9 });
+      g.torus([0, .72, 0], .23, .035, 0x3f475e, { seg: 14, tube: 5 });
+      both(s => g.sphere([s * .36, 1.08, 0], .135, 0x59637d, { seg: 9, rings: 6, gloss: 1 }));
+    },
+    knight(g) {
+      g.box([0, .83, -.215], [.24, .46, .03], 0xd02a30); g.box([0, .9, -.235], [.055, .2, .02], 0xffc21a, { gloss: 1 }); g.box([0, .93, -.235], [.16, .055, .02], 0xffc21a, { gloss: 1 });
+      both(s => g.se([s * .37, 1.1, 0], [.17, .12, .19], 0xccd3e0, { half: true, gloss: 1, seg: 10, rings: 5 }));
+    },
+    king(g) {
+      g.torus([0, 1.14, .01], .23, .065, 0xf6f4ee, { seg: 16, tube: 7 });
+      g.sphere([0, .98, -.215], [.07, .085, .04], 0x2fb8ff, { seg: 9, rings: 6, gloss: 1, emis: .4 });
+      g.box([0, .7, 0], [.57, .09, .41], 0xc98a06, { gloss: 1 });
+    }
+  };
+
+  function soldier(id = 'hero') {
+    const L = LOOKS[id] || LOOKS.hero, g = G(), hand = L.hand || (L.fore === SKIN_TONE ? SKIN_TONE : L.fore);
+    both(s => {
+      const limb = s < 0 ? 1 : 2;
+      g.capsule([s * .15, .6, 0], [s * .17, .17, .01], .13, .11, L.leg, { limb, pivot: .62, gloss: .3 });
+      g.se([s * .17, .09, -.04], [.13, .09, .19], L.boot, { limb, pivot: .62, e: .7, seg: 8, rings: 5 });
+    });
+    g.se([0, .66, 0], [.27, .15, .19], L.leg, { e: .8, seg: 10, rings: 6 });
+    g.se([0, .93, 0], [.32, .29, .22], L.top, { e: .75, gloss: id === 'knight' || id === 'king' || id === 'robot' ? .9 : .25 });
+    if (L.strap) both(s => g.box([s * .18, .98, .005], [.08, .36, .46], L.strap));
+    EXTRA[id]?.(g);
+    (BACK[id] || BACK.hero)(g);
+    (HEAD[id] || HEAD.hero)(g);
+    g.capsule([-.36, 1.08, 0], [-.3, .9, -.24], .11, .09, L.sleeve); g.capsule([.36, 1.08, 0], [.34, .9, -.18], .11, .09, L.sleeve);
+    g.capsule([-.3, .9, -.24], [.22, 1.04, -.52], .08, .07, L.fore); g.capsule([.34, .9, -.18], [.32, 1.0, -.34], .08, .07, L.fore);
+    g.sphere([.24, 1.035, -.52], .082, hand, { seg: 7, rings: 5 });
+    const [body, barrel, stock] = L.gun;
+    g.box([.31, 1.09, -.42], [.13, .17, .56], body, { gloss: .9 });
+    g.cyl([.31, 1.12, -.66], [.31, 1.12, -1.16], .05, .05, barrel, { seg: 7, gloss: 1 });
+    g.box([.31, .93, -.46], [.08, .18, .13], body);
+    g.box([.31, 1.07, -.06], [.11, .14, .22], stock);
+    g.box([.31, 1.2, -.38], [.05, .06, .3], barrel, { gloss: 1 });
+    return g;
+  }
+
+  /* Small software render of a model on a transparent background, for the shop cards. */
+  function portrait(geo, size = 144, yaw = Math.PI - .5, pitch = .2) {
+    const S = 13, v = geo.v, n = v.length / S, W = size * 2;
+    const P = new Float32Array(n * 3), C = new Float32Array(n * 3);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const turn = (x, y, z) => { const X = cy * x + sy * z, Z = -sy * x + cy * z; return [X, cp * y - sp * Z, sp * y + cp * Z]; };
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let i = 0; i < n; i++) {
+      const o = i * S;
+      const p = turn(v[o], v[o + 1], v[o + 2]);
+      P.set(p, i * 3);
+      x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
+      let [nx, ny, nz] = turn(v[o + 3], v[o + 4], v[o + 5]);
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const d = Math.max(0, -.4 * nx + .65 * ny + .65 * nz), gl = v[o + 11], em = v[o + 12];
+      const spec = Math.pow(Math.max(0, -.21 * nx + .36 * ny + .91 * nz), 30) * gl * .5;
+      for (let k = 0; k < 3; k++) {
+        const base = v[o + 6 + k], lit = base * (.55 + .12 * ny + d * .55) + spec;
+        C[i * 3 + k] = Math.min(1, lit + (base * 1.3 - lit) * em) * 255;
+      }
+    }
+    const k = Math.min(W * .94 / (x1 - x0), W * .94 / (y1 - y0));
+    for (let i = 0; i < n; i++) { P[i * 3] = (P[i * 3] - (x0 + x1) / 2) * k + W / 2; P[i * 3 + 1] = W / 2 - (P[i * 3 + 1] - (y0 + y1) / 2) * k; }
+    const big = document.createElement('canvas'); big.width = big.height = W;
+    const g = big.getContext('2d'), img = g.createImageData(W, W), px = img.data, Z = new Float32Array(W * W).fill(-1e9);
+    for (let t = 0; t < geo.i.length; t += 3) {
+      const a = geo.i[t] * 3, b = geo.i[t + 1] * 3, c = geo.i[t + 2] * 3;
+      const ax = P[a], ay = P[a + 1], bx = P[b], by = P[b + 1], qx = P[c], qy = P[c + 1];
+      const area = (bx - ax) * (qy - ay) - (qx - ax) * (by - ay);
+      if (Math.abs(area) < 1e-6) continue;
+      const mx = Math.max(0, Math.floor(Math.min(ax, bx, qx))), Mx = Math.min(W - 1, Math.ceil(Math.max(ax, bx, qx)));
+      const my = Math.max(0, Math.floor(Math.min(ay, by, qy))), My = Math.min(W - 1, Math.ceil(Math.max(ay, by, qy)));
+      for (let y = my; y <= My; y++) for (let x = mx; x <= Mx; x++) {
+        const w0 = ((bx - x - .5) * (qy - y - .5) - (qx - x - .5) * (by - y - .5)) / area;
+        const w1 = ((qx - x - .5) * (ay - y - .5) - (ax - x - .5) * (qy - y - .5)) / area;
+        const w2 = 1 - w0 - w1;
+        if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
+        const z = w0 * P[a + 2] + w1 * P[b + 2] + w2 * P[c + 2], q = y * W + x;
+        if (z <= Z[q]) continue;
+        Z[q] = z;
+        for (let j = 0; j < 3; j++) px[q * 4 + j] = w0 * C[a + j] + w1 * C[b + j] + w2 * C[c + j];
+        px[q * 4 + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    const out = document.createElement('canvas'); out.width = out.height = size;
+    const og = out.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(big, 0, 0, size, size);
+    return out.toDataURL('image/png');
+  }
+
+  /* ---- red horde, built facing -z (rotated to face the player) ---- */
+  function imp(opt) {
+    const g = G();
+    const { body, leg, hood, skin = 0xf0a06e, w = 1, low = true } = opt;
+    const q = { seg: 8, rings: 5 };
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 1 : 2;
+      g.cyl([s * .12 * w, .48, 0], [s * .14 * w, .06, 0], .11 * w, .09 * w, leg, { limb, pivot: .5, seg: 6 });
+      g.box([s * .14 * w, .06, -.05], [.16 * w, .11, .25], 0x35121a, { limb, pivot: .5 });
+    }
+    g.se([0, .72, 0], [.27 * w, .29, .2 * w], body, { ...q, e: .8 });
+    g.box([0, .58, 0], [.5 * w, .08, .38 * w], 0x3a1018);
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 3 : 4;
+      g.cyl([s * .3 * w, .88, 0], [s * .27 * w, .7, -.32], .085 * w, .07 * w, body, { limb, pivot: .88, seg: 6 });
+      g.sphere([s * .27 * w, .7, -.34], .09 * w, skin, { ...q, limb, pivot: .88 });
+    }
+    g.sphere([0, 1.13, -.02], .21, skin, q);
+    g.se([0, 1.18, .02], [.26, .24, .26], hood, { half: true, gloss: .8, seg: 10, rings: 5 });
+    for (const s of [-1, 1]) {
+      g.sphere([s * .085, 1.13, -.2], .058, 0xffffff, { seg: 6, rings: 4, emis: .35 });
+      g.sphere([s * .08, 1.125, -.253], .026, 0x14060a, { seg: 5, rings: 3 });
+      g.box([s * .09, 1.205, -.215], [.13, .035, .05], 0x35121a, { rot: [0, 0, s * .35] });
+    }
+    opt.extra?.(g);
+    return g;
+  }
+  const horns = (col, y = 1.36, h = .2) => g => { for (const s of [-1, 1]) g.cyl([s * .17, y, 0], [s * .27, y + h, -.02], .065, 0, col, { seg: 6, gloss: .8 }); };
+
+  const grunt = () => imp({ body: 0xe0222d, leg: 0xb3101f, hood: 0xf0303a, extra: horns(0xfff1d6) });
+  const runner = () => imp({
+    body: 0xff7a18, leg: 0x8f2e0a, hood: 0xff9a2b, w: .85, extra: g => {
+      for (let i = 0; i < 5; i++) g.cyl([0, 1.38 - Math.abs(i - 2) * .025, -.16 + i * .09], [0, 1.64 - Math.abs(i - 2) * .05, -.12 + i * .11], .06, 0, 0x21121a, { seg: 5 });
+    }
+  });
+  const brute = () => imp({
+    body: 0x99101f, leg: 0x4e0a14, hood: 0x3d3f4c, w: 1.45, extra: g => {
+      for (const s of [-1, 1]) {
+        g.se([s * .4, .95, 0], [.22, .15, .24], 0x3d3f4c, { half: true, gloss: 1, seg: 10, rings: 5 });
+        g.cyl([s * .44, 1.05, 0], [s * .56, 1.32, 0], .07, 0, 0xd9dbe6, { seg: 6, gloss: 1 });
+      }
+      g.box([0, .78, -.22], [.34, .2, .05], 0xffc21a, { gloss: 1 });
+      horns(0x21121a, 1.34, .26)(g);
+    }
+  });
+  const shield = () => imp({
+    body: 0xb81d52, leg: 0x6a0f30, hood: 0x8d93a5, extra: g => {
+      g.se([0, .66, -.48], [.38, .46, .08], 0xaab4c8, { e: .45, gloss: 1, seg: 12, rings: 6 });
+      g.se([0, .66, -.56], [.14, .14, .05], 0xe0222d, { gloss: 1, seg: 8, rings: 5 });
+      g.box([0, .66, -.555], [.62, .06, .03], 0x5d667a, { gloss: 1 });
+    }
+  });
+  function bomber() {
+    const g = G();
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 1 : 2;
+      g.cyl([s * .14, .4, 0], [s * .16, .06, 0], .09, .08, 0x8f0f1b, { limb, pivot: .42, seg: 6 });
+      g.box([s * .16, .06, -.05], [.15, .1, .23], 0x191419, { limb, pivot: .42 });
+    }
+    g.sphere([0, .76, 0], .42, 0x23262f, { gloss: 1, seg: 12, rings: 9 });
+    g.torus([0, .76, 0], .42, .045, 0xe0222d, { seg: 14, tube: 5 });
+    for (const s of [-1, 1]) {
+      g.sphere([s * .13, .88, -.37], .08, 0xffe14d, { emis: .9, seg: 6, rings: 4 });
+      g.sphere([s * .12, .875, -.44], .035, 0x200000, { seg: 5, rings: 3 });
+    }
+    g.cyl([0, 1.15, 0], [0, 1.28, 0], .13, .11, 0x8d93a5, { seg: 8, gloss: 1 });
+    g.cyl([0, 1.27, 0], [.14, 1.48, 0], .03, .025, 0xd9a35b, { seg: 5 });
+    g.sphere([.15, 1.52, 0], .09, 0xffd23d, { emis: 1, seg: 6, rings: 4 });
+    return g;
+  }
+
+  /* ---- the second wave of monsters: same bodies, different reads ---- */
+  /* spitter: bulging throat, tusks and back spines. It stops and lobs at your lane. */
+  const spitter = () => imp({
+    body: 0x4a7a2a, leg: 0x2d4a18, hood: 0x6b9a34, skin: 0x9ad46a, w: 1.1, extra: g => {
+      g.sphere([0, .95, -.26], .26, 0xa8e06a, { seg: 10, rings: 7, gloss: .6 });
+      g.sphere([0, 1.0, -.4], .17, 0x2b0f0a, { seg: 8, rings: 6 });
+      for (const s of [-1, 1]) g.cyl([s * .16, 1.12, -.2], [s * .2, 1.24, -.42], .05, 0, 0xf3f0d0, { seg: 5 });
+      for (let i = 0; i < 3; i++) g.cyl([0, 1.05 + i * .12, .2], [0, 1.2 + i * .14, .42], .06, 0, 0x2d4a18, { seg: 5 });
+    }
+  });
+  /* jumper: spring legs, antennae, glowing eye band */
+  const jumper = () => imp({
+    body: 0xb8c72a, leg: 0x5f6a10, hood: 0xd4e04a, skin: 0xeaf08a, w: .9, extra: g => {
+      for (const s of [-1, 1]) g.cyl([s * .16, .5, 0], [s * .2, .1, -.06], .08, .1, 0x8a9618, { seg: 6 });
+      for (const s of [-1, 1]) g.cyl([s * .1, 1.3, 0], [s * .22, 1.62, .02], .03, 0, 0x2b3008, { seg: 4 });
+      g.sphere([0, 1.36, -.02], .1, 0xd8ff3a, { emis: 1, seg: 7, rings: 5 });
+    }
+  });
+  /* warden: robe and a staff topped with the healing orb */
+  const warden = () => imp({
+    body: 0x2f6b4a, leg: 0x1b3f2a, hood: 0x3f8a5e, skin: 0x9fe6a0, w: 1.0, extra: g => {
+      g.cyl([.42, .5, -.1], [.46, 1.9, -.12], .05, .045, 0x6b4a2a, { seg: 6 });
+      g.sphere([.46, 1.98, -.12], .16, 0x5cff8a, { emis: 1, seg: 9, rings: 6 });
+      g.se([0, .8, .05], [.3, .32, .2], 0x1b3f2a, { half: true, e: .8, seg: 10, rings: 5 });
+    }
+  });
+  /* splitter: two fat lobes that come apart into grunts */
+  const splitter = () => imp({
+    body: 0x8a2fb0, leg: 0x4a1268, hood: 0xa63fd0, skin: 0xd9a0f0, w: 1.15, extra: g => {
+      for (const s of [-1, 1]) g.sphere([s * .22, .8, 0], .24, 0xa63fd0, { seg: 10, rings: 7, gloss: .7 });
+      g.sphere([0, .62, -.18], .16, 0xff7ae0, { emis: .5, seg: 8, rings: 5 });
+    }
+  });
+  /* phaser: hollow chest with a floating shard, goes see-through on a cycle */
+  const phaser = () => imp({
+    body: 0x2f7fd0, leg: 0x1b4a8a, hood: 0x6fb8ff, skin: 0xd0ecff, w: .92, extra: g => {
+      g.torus([0, .85, -.22], .18, .04, 0x9ff0ff, { seg: 14, tube: 5 });
+      g.sphere([0, .85, -.24], .1, 0xd0f8ff, { emis: 1, seg: 7, rings: 5 });
+    }
+  });
+
+  /* ---- bosses (about 5 units tall), built facing -z ---- */
+  function bossLegs(g, col, boot, r = .42) {
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 1 : 2;
+      g.capsule([s * .65, 1.8, 0], [s * .72, .45, 0], r, r * .82, col, { limb, pivot: 1.9 });
+      g.se([s * .74, .28, -.14], [.48, .3, .66], boot, { limb, pivot: 1.9, e: .7 });
+    }
+  }
+  function bossArms(g, col, fist, sh = 3.3, out = 1.45, r = .4) {
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 3 : 4;
+      g.capsule([s * out, sh, 0], [s * (out + .5), sh - 1.0, -.15], r, r * .85, col, { limb, pivot: sh });
+      g.capsule([s * (out + .5), sh - 1.0, -.15], [s * (out + .35), sh - 1.6, -.9], r * .85, r * .9, col, { limb, pivot: sh });
+      g.se([s * (out + .33), sh - 1.72, -1.05], [.55, .52, .55], fist, { limb, pivot: sh, e: .75, gloss: .7 });
+    }
+  }
+  const eyes = (g, y, z, col, r = .14, dx = .25) => {
+    for (const s of [-1, 1]) {
+      g.sphere([s * dx, y, z], r, col, { emis: .85 });
+      g.sphere([s * dx * .92, y - .01, z - r * .8], r * .42, 0x12060a);
+      g.box([s * dx * 1.05, y + r * 1.15, z - .04], [r * 2.6, r * .62, r], 0x1d0d10, { rot: [0, 0, s * .4] });
+    }
+  };
+
+  function bossShark() {
+    const g = G(), skin = 0xf2b183, vest = 0xd8212c, gold = 0xffc21a;
+    bossLegs(g, 0x1b3566, 0x2a1b18);
+    g.se([0, 2.55, 0], [1.2, 1.15, .9], skin, { seg: 18, rings: 12 });
+    for (const s of [-1, 1]) {
+      g.se([s * .82, 2.85, -.08], [.6, .95, .9], vest, { e: .75 });
+      for (let i = 0; i < 3; i++) g.sphere([s * .48, 3.25 - i * .42, -.93], .1, gold, { gloss: 1 });
+    }
+    g.torus([0, 1.85, 0], 1.0, .16, 0x3a2416); g.box([0, 1.85, -1.12], [.5, .36, .15], gold, { gloss: 1 });
+    bossArms(g, skin, vest);
+    g.sphere([0, 3.95, -.1], .66, skin, { seg: 16, rings: 11 });
+    eyes(g, 4.03, -.68, 0xffffff);
+    g.se([0, 3.66, -.66], [.34, .13, .12], 0x3a0c10);
+    for (let i = -2; i <= 2; i++) g.cyl([i * .12, 3.73, -.75], [i * .12, 3.62, -.77], .05, 0, 0xffffff, { seg: 5 });
+    const grey = 0x6c7f99;
+    g.se([0, 4.3, .08], [.86, .72, .86], grey, { half: true, gloss: .6, seg: 16, rings: 8 });
+    g.se([0, 4.36, -.45], [.62, .3, .72], grey, { e: .85 });
+    for (let i = -3; i <= 3; i++) g.cyl([i * .17, 4.25, -1.02 + Math.abs(i) * .05], [i * .17, 4.02, -1.04 + Math.abs(i) * .05], .085, 0, 0xffffff, { seg: 5 });
+    for (const s of [-1, 1]) g.sphere([s * .42, 4.62, -.82], .11, 0x101521, { gloss: 1 });
+    g.cyl([0, 4.8, .2], [0, 5.55, .65], .36, 0, grey, { seg: 6 });
+    return g;
+  }
+  function bossSand() {
+    const g = G(), stone = 0xc9974f, dark = 0x8f6632, gold = 0xffc21a, teal = 0x10809a;
+    bossLegs(g, stone, dark, .5);
+    g.se([0, 2.6, 0], [1.3, 1.1, .82], stone, { e: .5 });
+    g.se([0, 3.35, -.1], [1.45, .42, .92], gold, { e: .6, gloss: 1 });
+    for (let i = -2; i <= 2; i++) g.box([i * .5, 3.18, -1.0], [.3, .34, .12], i % 2 ? gold : teal, { gloss: 1 });
+    g.sphere([0, 2.5, -.82], .32, 0x35e6ff, { emis: .9 });
+    g.torus([0, 2.5, -.82], .36, .09, gold, { rot: [Math.PI / 2, 0, 0], gloss: 1 });
+    g.box([0, 1.65, -.55], [.8, .8, .25], teal);
+    bossArms(g, stone, dark, 3.25, 1.6, .46);
+    g.se([0, 4.1, -.1], [.58, .66, .55], gold, { e: .75, gloss: 1 });
+    eyes(g, 4.22, -.6, 0x35e6ff, .12, .22);
+    g.se([0, 3.82, -.62], [.2, .07, .06], dark);
+    g.box([0, 3.35, -.6], [.24, .55, .2], teal);
+    for (const s of [-1, 1]) for (let i = 0; i < 5; i++)
+      g.box([s * (.68 + i * .07), 4.55 - i * .28, .05], [.34 + i * .04, .2, .6], i % 2 ? teal : gold, { gloss: 1 });
+    g.se([0, 4.6, 0], [.68, .42, .66], teal, { half: true, gloss: 1 });
+    g.sphere([0, 4.85, -.56], .16, 0xe0222d, { emis: .6 });
+    return g;
+  }
+  function bossYeti() {
+    const g = G(), fur = 0xeef6ff, shade = 0xc4dcf2, face = 0x4aa3e0;
+    bossLegs(g, fur, face, .56);
+    g.sphere([0, 2.6, 0], [1.45, 1.3, 1.0], fur, { seg: 18, rings: 12 });
+    let s = 7;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) {
+      const u = rnd() * 6.28, v = rnd() * 2.2 - 1;
+      const c = Math.sqrt(1 - Math.min(1, v * v));
+      g.sphere([1.35 * c * Math.cos(u), 2.6 + 1.2 * v, .92 * c * Math.sin(u)], .26 + rnd() * .14, rnd() > .7 ? shade : fur, { seg: 7, rings: 5 });
+    }
+    bossArms(g, fur, face, 3.3, 1.55, .5);
+    g.sphere([0, 4.1, -.1], .82, fur);
+    g.se([0, 3.98, -.66], [.55, .52, .3], face, { e: .85 });
+    eyes(g, 4.1, -.92, 0xfff27a, .12, .22);
+    g.se([0, 3.74, -.95], [.3, .12, .06], 0x0e2440);
+    for (const x of [-.18, -.06, .06, .18]) g.cyl([x, 3.84, -1.0], [x, 3.7, -1.02], .045, 0, 0xffffff, { seg: 5 });
+    for (const k of [-1, 1]) {
+      g.cyl([k * .6, 4.6, 0], [k * 1.25, 5.0, -.05], .24, .15, 0x8fe6ff, { gloss: 1, seg: 7, emis: .25 });
+      g.cyl([k * 1.25, 5.0, -.05], [k * 1.25, 5.65, -.2], .15, 0, 0xd5f7ff, { gloss: 1, seg: 7, emis: .35 });
+      g.cyl([k * 1.1, 3.6, .2], [k * 1.55, 4.35, .35], .22, 0, 0x9fe8ff, { gloss: 1, seg: 6, emis: .25 });
+    }
+    return g;
+  }
+  function bossLava() {
+    const g = G(), rock = 0x3a2a2c, rock2 = 0x54393a, hot = 0xff7a12, yel = 0xffd23d;
+    bossLegs(g, rock, rock2, .55);
+    g.se([0, 2.65, 0], [1.35, 1.2, .9], rock, { e: .45 });
+    g.sphere([0, 2.75, -.72], .46, yel, { emis: 1 });
+    for (const [x, y, l, a] of [[-.7, 3.1, .9, .7], [.7, 3.15, .85, -.6], [-.55, 2.15, .8, -.8], [.62, 2.2, .9, .9], [0, 1.85, .7, 0], [0, 3.55, .5, .1]])
+      g.box([x, y, -.94], [.13, l, .06], hot, { emis: 1, rot: [0, 0, a] });
+    for (const k of [-1, 1]) {
+      g.se([k * 1.45, 3.55, 0], [.78, .62, .72], rock2, { e: .4, rot: [0, 0, k * .3] });
+      g.cyl([k * 1.55, 4.0, 0], [k * 1.95, 4.9, 0], .3, 0, hot, { seg: 6, emis: .8 });
+      g.cyl([k * 1.15, 4.1, .15], [k * 1.25, 4.75, .2], .22, 0, rock2, { seg: 6 });
+    }
+    bossArms(g, rock, rock2, 3.3, 1.7, .48);
+    for (const k of [-1, 1]) g.sphere([k * 2.05, 1.6, -1.35], .3, hot, { emis: 1, limb: k < 0 ? 3 : 4, pivot: 3.3 });
+    g.se([0, 4.2, -.15], [.62, .55, .56], rock2, { e: .55 });
+    eyes(g, 4.3, -.68, 0xffd23d, .14, .24);
+    g.box([0, 3.92, -.72], [.6, .14, .08], hot, { emis: 1 });
+    for (let i = -2; i <= 2; i++) g.cyl([i * .24, 4.65, .05], [i * .36, 5.45 - Math.abs(i) * .2, .1], .17, 0, i % 2 ? yel : hot, { seg: 6, emis: 1 });
+    return g;
+  }
+  function bossMech() {
+    const g = G(), steel = 0x525a72, dk = 0x272c3d, cyan = 0x25e8ff, pink = 0xff2fa8, lite = 0xaab3c9;
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 1 : 2;
+      g.box([s * .75, 1.45, .05], [.55, .9, .6], steel, { limb, pivot: 1.9, gloss: .8 });
+      g.box([s * .8, .65, -.05], [.66, .85, .7], dk, { limb, pivot: 1.9, gloss: .8 });
+      g.se([s * .82, .2, -.2], [.52, .22, .72], steel, { limb, pivot: 1.9, e: .35, gloss: 1 });
+      g.box([s * .8, .75, -.42], [.3, .1, .05], cyan, { limb, pivot: 1.9, emis: 1 });
+    }
+    g.box([0, 1.95, 0], [1.5, .45, .8], dk);
+    g.se([0, 2.95, 0], [1.4, .95, .85], steel, { e: .3, gloss: 1 });
+    g.torus([0, 2.95, -.87], .46, .11, lite, { rot: [Math.PI / 2, 0, 0], gloss: 1 });
+    g.sphere([0, 2.95, -.82], .38, cyan, { emis: 1 });
+    for (const s of [-1, 1]) {
+      g.se([s * 1.6, 3.6, 0], [.62, .46, .66], lite, { e: .35, gloss: 1 });
+      g.cyl([s * 1.55, 4.15, .3], [s * 1.55, 4.15, -.9], .27, .27, dk, { gloss: 1 });
+      g.sphere([s * 1.55, 4.15, -.91], .18, pink, { emis: 1 });
+    }
+    for (const s of [-1, 1]) {
+      const limb = s < 0 ? 3 : 4;
+      g.box([s * 1.85, 2.75, 0], [.45, 1.1, .5], dk, { limb, pivot: 3.4 });
+      g.se([s * 2.0, 1.85, -.35], [.46, .46, .8], steel, { e: .35, gloss: 1, limb, pivot: 3.4 });
+      g.cyl([s * 2.0, 1.85, -1.0], [s * 2.0, 1.85, -1.55], .22, .2, dk, { limb, pivot: 3.4, gloss: 1 });
+      g.sphere([s * 2.0, 1.85, -1.55], .13, cyan, { emis: 1, limb, pivot: 3.4 });
+    }
+    g.se([0, 4.25, -.1], [.66, .48, .6], lite, { e: .35, gloss: 1 });
+    g.box([0, 4.3, -.72], [.92, .2, .06], pink, { emis: 1 });
+    g.cyl([.4, 4.7, 0], [.55, 5.5, 0], .05, .03, dk); g.sphere([.55, 5.5, 0], .12, pink, { emis: 1 });
+    return g;
+  }
+
+  /* ---- weapons (point along -z), pedestals, hazards, props ---- */
+  function weapon(kind) {
+    const g = G(), dk = 0x333a4d, gold = 0xffc21a, mid = 0x7d879d;
+    if (kind === 'smg') {
+      g.box([0, 0, 0], [.26, .34, 1.1], 0xa85a2a, { gloss: 1 }); g.box([0, -.02, -.35], [.28, .24, .5], 0xff6f8f, { gloss: 1 });
+      g.cyl([0, .05, -.55], [0, .05, -1.05], .09, .09, dk, { gloss: 1 });
+      g.box([0, -.38, .05], [.18, .55, .24], dk); g.box([0, -.3, .42], [.2, .42, .22], 0xff6f8f, { rot: [-.25, 0, 0] });
+      g.box([0, .2, .1], [.1, .1, .5], gold, { gloss: 1 });
+    } else if (kind === 'shotgun') {
+      for (const s of [-1, 1]) g.cyl([s * .1, .08, .1], [s * .1, .08, -1.15], .1, .1, dk, { gloss: 1 });
+      g.box([0, -.08, .3], [.36, .3, .55], gold, { gloss: 1 }); g.box([0, -.16, -.45], [.3, .18, .45], 0xa85a2a);
+      g.box([0, -.18, .75], [.24, .34, .5], 0xa85a2a, { rot: [-.3, 0, 0] });
+    } else if (kind === 'minigun') {
+      for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; g.cyl([Math.cos(a) * .2, Math.sin(a) * .2, -.1], [Math.cos(a) * .2, Math.sin(a) * .2, -1.25], .075, .075, mid, { gloss: 1 }); }
+      for (const z of [-.3, -1.1]) g.cyl([0, 0, z], [0, 0, z - .1], .32, .32, gold, { gloss: 1 });
+      g.se([0, 0, .25], [.34, .34, .42], dk, { e: .5, gloss: 1 }); g.box([0, -.45, .25], [.4, .35, .5], 0x2f8f4e);
+      g.torus([0, .4, .2], .18, .05, dk, { rot: [0, 0, Math.PI / 2] });
+    } else if (kind === 'laser') {
+      g.se([0, 0, .15], [.22, .26, .6], 0xf2f6ff, { e: .5, gloss: 1 });
+      g.cyl([0, 0, -.35], [0, 0, -1.15], .09, .07, mid, { gloss: 1 });
+      for (let i = 0; i < 3; i++) g.torus([0, 0, -.5 - i * .24], .17, .045, 0x25e8ff, { rot: [Math.PI / 2, 0, 0], emis: 1 });
+      g.sphere([0, 0, -1.18], .13, 0x25e8ff, { emis: 1 }); g.box([0, -.34, .35], [.16, .4, .2], dk);
+      g.box([0, .28, .15], [.08, .1, .6], 0x25e8ff, { emis: 1 });
+    } else {
+      g.cyl([0, 0, .65], [0, 0, -.75], .26, .26, 0x3f8f4a, { gloss: .8 });
+      g.cyl([0, 0, -.72], [0, 0, -.95], .32, .32, dk, { gloss: 1 }); g.cyl([0, 0, .6], [0, 0, .85], .26, .36, dk);
+      g.cyl([0, 0, -.95], [0, 0, -1.35], .2, 0, 0xe0222d, { gloss: 1 });
+      g.box([0, -.4, 0], [.16, .4, .2], dk); g.box([0, .32, -.1], [.1, .16, .4], gold, { gloss: 1 });
+    }
+    return g;
+  }
+  function tires() {
+    const g = G();
+    for (let i = 0; i < 3; i++) {
+      g.torus([0, .24 + i * .42, 0], .85, .24, 0x2a2b31, { gloss: .35, seg: 24, tube: 10 });
+      g.torus([0, .24 + i * .42, 0], 1.07, .045, 0x45474f, { seg: 24, tube: 5 });
+    }
+    g.cyl([0, 0, 0], [0, 1.3, 0], .7, .7, 0x1d1e23, { seg: 20 });
+    g.cyl([0, 1.3, 0], [0, 1.4, 0], .8, .75, 0xffb414, { seg: 22, emis: .55 });
+    g.torus([0, 1.42, 0], .72, .05, 0xfff0a0, { emis: 1, seg: 22 });
+    g.cyl([0, 1.4, 0], [0, 1.75, 0], .1, .08, 0x666c7a, { gloss: 1 });
+    return g;
+  }
+  function ring() { return G().torus([0, 0, 0], 1, .05, 0xffffff, { emis: 1, seg: 32, tube: 6 }); }
+  function saw() {
+    const g = G();
+    g.cyl([0, -.06, 0], [0, .06, 0], .9, .9, 0xbfc7d6, { seg: 24, gloss: 1 });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; g.cyl([Math.cos(a) * .85, 0, Math.sin(a) * .85], [Math.cos(a + .25) * 1.22, 0, Math.sin(a + .25) * 1.22], .17, 0, 0xe4e9f2, { seg: 4, gloss: 1 }); }
+    g.cyl([0, -.16, 0], [0, .16, 0], .34, .34, 0xe0222d, { gloss: 1 }); g.sphere([0, .18, 0], .14, 0xffc21a, { gloss: 1 });
+    return g;
+  }
+  /* spiked roller, 1 unit long on x (scaled to width) */
+  function roller() {
+    const g = G();
+    g.cyl([-.5, 0, 0], [.5, 0, 0], .55, .55, 0x7a5332, { seg: 16, gloss: .2 });
+    for (const x of [-.46, -.16, .16, .46]) for (let i = 0; i < 8; i++) {
+      const a = i / 8 * 6.283 + x * 3;
+      g.cyl([x, Math.cos(a) * .5, Math.sin(a) * .5], [x, Math.cos(a) * .86, Math.sin(a) * .86], .035, 0, 0xdfe4ee, { seg: 5, gloss: 1 });
+    }
+    return g;
+  }
+  function mine() {
+    const g = G();
+    g.sphere([0, .5, 0], .45, 0x262a36, { gloss: 1 });
+    for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1], [.7, .7, 0], [-.7, .7, 0], [0, .7, .7], [0, .7, -.7]])
+      g.cyl([d[0] * .4, .5 + d[1] * .4, d[2] * .4], [d[0] * .72, .5 + d[1] * .72, d[2] * .72], .08, .02, 0x9aa3b8, { seg: 6, gloss: 1 });
+    g.sphere([0, .82, -.34], .14, 0xff2a2a, { emis: 1 });
+    return g;
+  }
+  function pillar() {
+    const g = G(), st = 0xd9ccb4, st2 = 0xbfae90;
+    g.box([0, .25, 0], [2.1, .5, 1.5], st2); g.box([0, 2.1, 0], [1.6, 3.3, 1.1], st); g.box([0, 3.9, 0], [2.0, .42, 1.4], st2);
+    for (const [x, y, a, l] of [[-.3, 2.3, .6, .9], [-.05, 1.95, -.5, .6], [.35, 1.5, .8, .7]]) g.box([x, y, -.56], [.05, l, .02], 0x6d5f4c, { rot: [0, 0, a] });
+    return g;
+  }
+  const unitBox = () => G().box([0, 0, 0], [1, 1, 1], 0xffffff, { gloss: .2 });
+  const glossBox = () => G().se([0, 0, 0], [.5, .5, .5], 0xffffff, { e: .25, gloss: .9, seg: 16, rings: 10 });
+  const unitSphere = () => G().sphere([0, 0, 0], 1, 0xffffff, { seg: 8, rings: 6, gloss: .5 });
+  const glow = () => G().sphere([0, 0, 0], 1, 0xffffff, { seg: 8, rings: 6, emis: .75 });
+  const disc = () => G().cyl([0, 0, 0], [0, .001, 0], 1, 1, 0xffffff, { seg: 20, emis: .77, gloss: 0 });
+  const shard = () => G().box([0, 0, 0], [1, 1, 1], 0xffffff, { gloss: .5 });
+  const cone = () => G().cyl([0, 0, 0], [0, 1, 0], 1, 0, 0xffffff, { seg: 8, gloss: .3 });
+  const post = () => {
+    const g = G();
+    g.cyl([0, 0, 0], [0, 1.9, 0], .17, .17, 0xffffff, { gloss: 1 });
+    g.cyl([0, 0, 0], [0, .2, 0], .3, .26, 0xc7ccd8, { gloss: 1 });
+    g.sphere([0, 1.93, 0], .22, 0xffffff, { gloss: 1 });
+    g.torus([0, 1.55, 0], .18, .045, 0xc7ccd8, { gloss: 1 }); g.torus([0, .45, 0], .18, .045, 0xc7ccd8, { gloss: 1 });
+    return g;
+  };
+
+  /* scenery, one per world */
+  function palm() {
+    const g = G();
+    let x = 0, y = 0;
+    for (let i = 0; i < 6; i++) { g.cyl([x, y, 0], [x + .12 * i * .4, y + .8, 0], .27 - i * .02, .22 - i * .02, i % 2 ? 0x9a6b39 : 0x86592d); x += .12 * i * .4; y += .8; }
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; g.se([x + Math.cos(a) * 1.0, y - .1, Math.sin(a) * 1.0], [1.15, .1, .34], i % 2 ? 0x2f9e44 : 0x45bd55, { rot: [0, -a, 0], seg: 8, rings: 4 }); }
+    for (const s of [-.2, .2]) g.sphere([x + s, y - .25, .15], .2, 0x6b4423);
+    return g;
+  }
+  function island() {
+    const g = G();
+    g.se([0, 0, 0], [3.4, 1.0, 2.8], 0xe9d29a, { seg: 14, rings: 6 }); g.se([0, .6, 0], [2.4, 1.0, 2.0], 0x4cb256, { seg: 12, rings: 6 });
+    g.sphere([-.8, 1.6, .2], 1.0, 0x379646); g.sphere([.7, 1.5, -.3], .85, 0x2f8a3f);
+    return g;
+  }
+  function pyramid() {
+    const g = G();
+    g.cyl([0, 0, 0], [0, 5, 0], 5, 0, 0xe0ac5c, { seg: 4, gloss: 0 }); g.cyl([0, 4, 0], [0, 5.02, 0], 1.02, 0, 0xffd76a, { seg: 4, gloss: .8 });
+    g.cyl([5.5, 0, 2], [5.5, 2.8, 2], 2.8, 0, 0xc99648, { seg: 4, gloss: 0 });
+    return g;
+  }
+  function pine() {
+    const g = G();
+    g.se([0, -.2, 0], [1.9, .6, 1.9], 0xe8f4ff, { seg: 12, rings: 5 });
+    g.cyl([0, 0, 0], [0, 1, 0], .28, .24, 0x6b4a33);
+    for (let i = 0; i < 3; i++) {
+      g.cyl([0, .7 + i * .95, 0], [0, 2.3 + i * .95, 0], 1.5 - i * .34, 0, 0x2f7d6a, { seg: 9 });
+      g.cyl([0, 1.7 + i * .95, 0], [0, 2.34 + i * .95, 0], .6 - i * .13, 0, 0xf4fbff, { seg: 9 });
+    }
+    return g;
+  }
+  function volcano() {
+    const g = G();
+    g.cyl([0, 0, 0], [0, 6, 0], 6, 1.3, 0x3b262b, { seg: 12, gloss: 0 });
+    g.cyl([0, 5.9, 0], [0, 6.05, 0], 1.25, 1.2, 0xff7a12, { seg: 12, emis: 1 });
+    for (let i = 0; i < 5; i++) { const a = i * 1.3 + .4; g.cyl([Math.cos(a) * 1.3, 6, Math.sin(a) * 1.3], [Math.cos(a) * 3.3, 3.4, Math.sin(a) * 3.3], .18, .04, 0xffa31a, { emis: 1, seg: 6 }); }
+    return g;
+  }
+  function tower() {
+    const g = G();
+    g.box([0, 4, 0], [2.6, 8, 2.6], 0x232447, { gloss: .5 });
+    for (let j = 0; j < 9; j++) for (const x of [-.8, 0, .8]) if ((j * 7 + Math.round(x * 3) + 9) % 3) g.box([x, .8 + j * .8, 1.32], [.42, .34, .04], (j + (x > 0)) % 3 ? 0x25e8ff : 0xff2fa8, { emis: 1 });
+    g.box([0, 8.15, 0], [2.8, .2, 2.8], 0xff2fa8, { emis: 1 });
+    return g;
+  }
+
+  return {
+    hex, Geo, soldier, portrait, grunt, runner, brute, shield, bomber,
+    spitter, jumper, warden, splitter, phaser,
+    bosses: [bossShark, bossSand, bossYeti, bossLava, bossMech],
+    weapon, tires, ring, saw, roller, mine, pillar, unitBox, glossBox, unitSphere, glow, disc, shard, cone, post,
+    scenery: [island, pyramid, pine, volcano, tower], palm
+  };
+})();
+
+/* ---------- shop catalogue: cosmetics only, gameplay stays the same ---------- */
+const SHOP = {
+  skins: [
+    { id: 'hero', cost: 0 }, { id: 'ranger', cost: 250 }, { id: 'ninja', cost: 400 }, { id: 'pirate', cost: 600 },
+    { id: 'astronaut', cost: 800 }, { id: 'robot', cost: 1100 }, { id: 'knight', cost: 1500 }, { id: 'king', cost: 2500 }
+  ],
+  /* col = bullet core, glow = halo (same as core when omitted); classic keeps each weapon's own colour */
+  colors: [
+    { id: 'classic', cost: 0, css: 'conic-gradient(#ffd126,#ff8014,#24e6ff,#ff4733,#ffd126)' },
+    { id: 'ruby', cost: 150, col: [1.35, .08, .16], css: '#ff1f3d' },
+    { id: 'emerald', cost: 200, col: [.15, 1.3, .25], css: '#2dea4c' },
+    { id: 'ice', cost: 300, col: [.4, 1.0, 1.6], glow: [.15, .6, 1.5], css: '#66d6ff' },
+    { id: 'pink', cost: 300, col: [1.5, .3, 1.0], css: '#ff4fc0' },
+    { id: 'violet', cost: 400, col: [.8, .3, 1.55], css: '#a652ff' },
+    { id: 'shadow', cost: 500, col: [.1, .04, .18], glow: [.7, .15, 1.2], css: 'radial-gradient(circle,#160a26 45%,#9a2be0 75%)' },
+    { id: 'rainbow', cost: 900, rainbow: true, css: 'conic-gradient(#ff3030,#ffb020,#ffee20,#30e850,#28c8ff,#7048ff,#ff38c8,#ff3030)' }
+  ]
+};
+
+/* ---------- 30 worlds x 8 levels: worlds 1-5 hand-built, worlds 6-30 generated ---------- */
+const LEVELS = (() => {
+  const W = (t, type, n, x = 0, w = 9) => ({ t, k: 'wave', type, n, x, w });
+  const G = (t, l, r) => ({ t, k: 'army', l, r });
+  const M = (t, x, mult, o = {}) => ({ t, k: 'mult', x, mult, stop: 11, life: 26, ...o });
+  const P = (t, x, hp, weapon) => ({ t, k: 'ped', x, hp, weapon });
+  const T = (t, x, n, v = 1) => ({ t, k: 'train', x, n, v });
+  const S = (t, x, amp = 2, sp = 1.8) => ({ t, k: 'saw', x, amp, sp });
+  const B = (t, x, w, hp) => ({ t, k: 'barrel', x, w, hp });
+  const N = (t, x) => ({ t, k: 'mine', x });
+  const C = (t, x, hp, reward) => ({ t, k: 'pillar', x, hp, reward });
+  const F = (t, x, w = 2.6) => ({ t, k: 'fire', x, w });
+  const L = (t, x, w = 5.6) => ({ t, k: 'fence', x, w });
+  const BOSS = (t, kind, hp) => ({ t, k: 'boss', kind, hp });
+  const lv = (start, events) => ({ start, events });
+
+  const WORLD_COLORS = ['#1c8dff', '#e8992c', '#46b8e8', '#e8472c', '#9a3cf0'];
+  const worlds = Array.from({ length: 30 }, (_, i) => ({ color: WORLD_COLORS[i % 5] }));
+
+  const BASE = [
+    /* ===== 1: sea ===== */
+    lv(3, [
+      M(0, -.9, 5, { stop: 8, life: 34 }), M(.5, .8, 2, { stop: 17, life: 34 }), W(0, 'grunt', 110, 0, 8), W(9, 'grunt', 130), W(16, 'grunt', 140)]),
+    lv(5, [
+      G(0, '+5', '+10'), W(3, 'grunt', 60), G(6, 'x2', '-5'), W(8, 'grunt', 100), G(12, '+6', '-8'), W(15, 'grunt', 150), G(17, '+15', 'x2'), W(20, 'grunt', 160)]),
+    lv(8, [
+      P(0, 3.3, 59, 'smg'), W(2, 'grunt', 60, -1.5, 6), G(7, '+8', '+4'), W(10, 'grunt', 130), P(13, -3.3, 281, 'minigun'), W(16, 'grunt', 160), W(23, 'grunt', 220)]),
+    lv(3, [
+      T(0, -3.4, 16), W(3, 'grunt', 40, 1.5, 5), M(6, 1.8, 2, { stop: 12 }), W(10, 'grunt', 140), T(12, 3.4, 16), W(17, 'grunt', 200), T(19, 0, 12), W(23, 'grunt', 200)]),
+    lv(12, [
+      G(0, '+10', '+6'), S(4, 0, 3, 1.5), W(5, 'grunt', 70), S(10, -2.4, 1.6, 2.2), S(11.5, 2.4, 1.6, 2.2), W(12, 'grunt', 120), G(15, 'x2', '+15'), S(18, 0, 3.4, 2), W(19, 'grunt', 180)]),
+    lv(10, [
+      M(0, -2, 3, { stop: 9, life: 40, slide: 1.4 }), M(.4, 2, 2, { stop: 17, life: 40, slide: 1 }), W(0, 'grunt', 260), W(8, 'grunt', 300), G(10, '+10', '+20'), W(16, 'grunt', 320)]),
+    lv(6, [
+      M(0, -.8, 5, { stop: 8, life: 26 }), M(0, .7, 999, { stop: 15, life: 32, lock: 90 }), W(0, 'grunt', 220), G(9, '+10', 'x2'), W(12, 'grunt', 380), W(19, 'brute', 6, 0, 8), W(21, 'grunt', 250)]),
+    lv(10, [
+      G(0, '+10', 'x2'), P(3, -3.3, 90, 'smg'), W(4, 'grunt', 60), BOSS(9, 0, 1000), G(15, '+15', '+10'), W(19, 'grunt', 60), G(28, 'x2', '+20'), W(32, 'grunt', 80)]),
+
+    /* ===== 2: desert ===== */
+    lv(6, [
+      M(0, 0, 3, { stop: 10, slide: 1.2 }), W(2, 'runner', 40), W(6, 'grunt', 130), G(8, '+8', 'x2'), W(12, 'runner', 60, -2, 5), W(14, 'grunt', 160), W(20, 'runner', 70, 2, 5)]),
+    lv(15, [
+      G(0, '-10', '+5'), W(3, 'grunt', 80), G(6, 'x2', '-15'), W(9, 'runner', 50), G(11, '-20', '+3'), W(13, 'grunt', 180), G(16, 'x3', '÷2'), W(19, 'runner', 80), W(22, 'grunt', 150)]),
+    lv(10, [
+      P(0, -3.3, 70, 'shotgun'), P(0, 3.3, 50, 'smg'), W(3, 'grunt', 110), G(8, '+10', '+12'), W(10, 'runner', 60), P(13, 0, 320, 'minigun'), W(16, 'grunt', 240), W(23, 'brute', 7, 0, 8)]),
+    lv(14, [
+      B(1, -2.4, 4.6, 60), W(3, 'grunt', 60), B(6, 2.4, 4.6, 90), G(8, '+12', 'x2'), B(12, 0, 5, 160), W(13, 'runner', 60), B(17, -2.5, 4.4, 220), B(19, 2.5, 4.4, 200), W(20, 'grunt', 170)]),
+    lv(8, [
+      T(0, -3.5, 18), C(2, 3.2, 120, 15), W(4, 'grunt', 140), C(10, -3.2, 360, 30), W(12, 'runner', 80), G(14, 'x2', '+20'), C(17, 0, 700, 40), W(18, 'grunt', 260), W(25, 'brute', 8, 0, 8)]),
+    lv(12, [
+      M(0, -2.6, 3, { stop: 12 }), M(0, 2.6, 3, { stop: 12 }), W(1, 'grunt', 100, -3, 3.5), W(4, 'runner', 45, 3, 3.5), G(7, '+10', '+10'), W(10, 'grunt', 150, 3, 3.5), W(12, 'grunt', 150, -3, 3.5), G(15, 'x2', '+15'), W(18, 'runner', 110)]),
+    lv(8, [
+      M(0, -2.3, 4, { lock: 40, stop: 9 }), M(0, 2.3, 6, { lock: 130, stop: 14 }), W(2, 'grunt', 150), G(9, '+10', 'x2'), M(12, 0, 999, { lock: 500, stop: 11, life: 14 }), W(12, 'grunt', 320), W(19, 'brute', 10, 0, 8), W(23, 'runner', 100)]),
+    lv(12, [
+      G(0, '+10', 'x2'), P(2, 3.3, 100, 'shotgun'), W(5, 'runner', 40), BOSS(9, 1, 2000), M(14, -2.5, 2, { stop: 10 }), G(18, '+20', '+12'), W(24, 'runner', 60), G(32, 'x2', '+20'), W(36, 'grunt', 100)]),
+
+    /* ===== 3: ice ===== */
+    lv(12, [
+      G(0, '+8', '+12'), W(4, 'grunt', 100), S(8, -2, 2, 1.4), G(10, 'x2', '-10'), W(12, 'grunt', 160), S(16, 2, 2.4, 1.6), W(18, 'runner', 70), G(20, '+15', '-20'), W(22, 'grunt', 180)]),
+    lv(14, [
+      P(0, -3.3, 80, 'shotgun'), W(2, 'shield', 30, 0, 8), W(6, 'grunt', 120), G(8, '+12', 'x2'), M(10, 1.5, 3, { stop: 12 }), W(12, 'shield', 55), W(17, 'grunt', 180), G(19, '+20', 'x2'), W(22, 'shield', 70)]),
+    lv(12, [
+      P(0, 3.3, 100, 'laser'), W(3, 'grunt', 150, -1, 7), G(8, '+10', '+10'), W(10, 'shield', 40, 0, 6), W(13, 'grunt', 240), M(16, -2.2, 2, { stop: 10 }), W(19, 'runner', 100), W(23, 'brute', 8, 0, 6)]),
+    lv(18, [
+      N(1, -2), N(2.2, 2.6), G(3, '+15', '-10'), B(6, 2.5, 4.4, 120), W(7, 'grunt', 110), N(10, 0), N(10, -3.6), B(13, -2.5, 4.4, 220), G(15, 'x2', '+25'), W(16, 'runner', 80), N(19, 3), N(20, -1), W(21, 'shield', 55), B(24, 0, 5.4, 320), W(26, 'grunt', 180)]),
+    lv(4, [
+      T(0, -3.4, 14), T(1.5, 3.4, 14), W(4, 'grunt', 90), M(8, 0, 3, { stop: 11, slide: 1.3 }), W(10, 'runner', 80), T(13, 0, 18, 2), W(17, 'shield', 45), G(20, 'x2', '+20'), W(22, 'grunt', 260), W(27, 'runner', 100)]),
+    lv(15, [
+      M(0, -2.2, 3, { stop: 9, life: 44, slide: 1.8 }), M(0, 2.2, 4, { stop: 17, life: 44, slide: 1.3 }), W(0, 'grunt', 300), W(8, 'runner', 140), G(10, '+15', 'x2'), W(14, 'grunt', 380), W(20, 'shield', 70), W(25, 'grunt', 320)]),
+    lv(20, [
+      S(1, -2.5, 1.5, 2), S(2, 2.5, 1.5, 2), G(4, '+15', 'x2'), W(6, 'grunt', 130), S(9, 0, 3.6, 2.4), P(11, 3.3, 140, 'minigun'), S(13, -1.5, 2.8, 2.6), W(14, 'runner', 100), S(17, 1.5, 2.8, 2.8), G(18, '+20', '-25'), W(20, 'shield', 60), S(23, 0, 3.6, 3), W(24, 'grunt', 240)]),
+    lv(14, [
+      G(0, '+12', 'x2'), P(2, -3.3, 140, 'laser'), W(5, 'grunt', 60), BOSS(9, 2, 4200), G(17, '+20', '+15'), M(20, 2.2, 2, { stop: 9 }), G(30, 'x2', '+25'), W(34, 'shield', 30), G(44, '+30', '+20')]),
+
+    /* ===== 4: lava ===== */
+    lv(14, [
+      G(0, '+10', 'x2'), F(5, -2.5), W(6, 'grunt', 100), W(8, 'bomber', 10, 0, 7), F(11, 2.5), G(12, '+15', '+10'), W(15, 'grunt', 160), F(18, 0, 3), W(19, 'bomber', 20), W(22, 'grunt', 180)]),
+    lv(16, [
+      M(0, 0, 3, { stop: 12, slide: 1.5 }), W(2, 'bomber', 24), W(6, 'grunt', 160), G(9, 'x2', '-15'), W(11, 'bomber', 36), W(14, 'runner', 80), P(16, -3.3, 120, 'shotgun'), W(19, 'grunt', 200), W(20, 'bomber', 40), W(25, 'brute', 10)]),
+    lv(20, [
+      F(2, -3.4), F(3.4, 0), F(4.8, 3.4), G(5, '+15', '+10'), W(7, 'grunt', 140), F(10, 3.4), F(10, -3.4), F(13, 0, 4), W(13, 'runner', 90), G(15, 'x2', '+20'), F(18, -2.5, 4), F(20, 2.5, 4), W(20, 'shield', 70), F(23, 0, 3), W(25, 'grunt', 240)]),
+    lv(22, [
+      N(0, -3), N(.6, 0), N(1.2, 3), G(3, '+10', 'x2'), W(5, 'grunt', 120), N(8, -1.5), N(8, 1.5), N(10, -3.5), N(10, 3.5), W(11, 'bomber', 30), P(13, 0, 160, 'laser'), N(15, -2), N(15.5, 2), W(17, 'shield', 70), N(20, 0), N(20, -3), W(21, 'grunt', 260), W(25, 'runner', 110)]),
+    lv(12, [
+      P(0, -3.3, 80, 'rocket'), W(3, 'grunt', 160), G(7, '+15', 'x2'), W(9, 'shield', 60), F(12, 2.5), W(14, 'grunt', 280), M(16, 2, 3, { stop: 11 }), W(20, 'brute', 14), W(22, 'bomber', 30), W(26, 'grunt', 260)]),
+    lv(18, [
+      M(0, -2.3, 4, { stop: 10, life: 48, slide: 1.5 }), M(0, 2.3, 3, { stop: 18, life: 48, slide: 2 }), W(0, 'grunt', 320), G(7, '+15', '+20'), W(9, 'runner', 160), F(14, 0, 3), W(15, 'grunt', 420), W(19, 'bomber', 40), M(22, 0, 999, { lock: 900, stop: 8, life: 12 }), W(24, 'shield', 100), W(29, 'grunt', 420)]),
+    lv(25, [
+      G(0, '-15', '+10'), F(3, 3), W(4, 'grunt', 130), G(7, '÷2', '+5'), W(9, 'runner', 90), F(11, -2.5), G(12, '-30', 'x2'), W(14, 'shield', 60), B(17, 0, 5, 260), G(18, 'x3', '-40'), F(21, 0, 3), W(22, 'brute', 14), W(24, 'grunt', 280), W(27, 'bomber', 30)]),
+    lv(16, [
+      G(0, '+15', 'x2'), P(2, 3.3, 180, 'rocket'), W(5, 'grunt', 80), BOSS(9, 3, 8000), G(16, '+25', '+15'), M(19, -2.2, 2, { stop: 9 }), G(28, 'x2', '+25'), W(32, 'bomber', 20), P(36, -3.3, 300, 'minigun'), G(46, '+30', 'x2')]),
+
+    /* ===== 5: neon ===== */
+    lv(16, [
+      G(0, '+12', 'x2'), L(4, -2.2), W(5, 'grunt', 130), L(9, 2.2), W(10, 'runner', 80), G(12, '+20', '+15'), L(15, 0, 5), W(16, 'shield', 60), P(18, 3.3, 150, 'minigun'), W(21, 'grunt', 260)]),
+    lv(24, [
+      L(1, -2.2), L(4, 2.2), G(5, '+15', '+20'), W(7, 'grunt', 150), L(9, 0, 5.4), L(12, -2.4), M(13, 2.5, 3, { stop: 11 }), W(14, 'bomber', 30), L(16, 2.4), L(19, -2.4), G(20, 'x2', '-30'), W(21, 'runner', 130), L(24, 0, 5.8), W(25, 'shield', 80)]),
+    lv(14, [
+      P(0, -3.3, 60, 'shotgun'), P(0, 3.3, 50, 'smg'), W(3, 'grunt', 150), G(7, '+15', 'x2'), P(9, -3.3, 180, 'rocket'), P(9, 3.3, 260, 'laser'), W(11, 'shield', 70), W(15, 'grunt', 300), P(17, 0, 520, 'minigun'), W(20, 'brute', 16), W(23, 'runner', 140), W(28, 'grunt', 300)]),
+    lv(20, [
+      G(0, '+15', '+20'), W(2, 'brute', 8), P(4, 3.3, 130, 'laser'), W(7, 'shield', 80), G(10, 'x2', '+25'), W(12, 'brute', 14), M(14, -2, 3, { stop: 10, life: 30 }), W(16, 'shield', 100), L(19, 2.3), W(20, 'brute', 18), W(23, 'grunt', 280)]),
+    lv(30, [
+      G(0, '+10', '-20'), W(3, 'grunt', 140), G(5, '-12', '÷2'), W(8, 'runner', 90), G(10, 'x3', 'x2'), C(12, 0, 400, 30), W(13, 'shield', 70), G(16, '-50', '+8'), S(18, 0, 3.4, 2.4), W(19, 'grunt', 260), G(21, '÷3', '-25'), W(23, 'bomber', 40), G(26, 'x2', '+30'), W(28, 'brute', 14)]),
+    lv(22, [
+      M(0, -2.3, 4, { stop: 9, life: 50, slide: 1.8 }), M(0, 2.3, 4, { stop: 17, life: 50, slide: 1.4 }), W(0, 'grunt', 300), W(6, 'runner', 160), G(8, '+20', 'x2'), W(11, 'shield', 90), W(15, 'bomber', 50), L(17, 0, 5), W(19, 'brute', 16), W(22, 'grunt', 420), G(24, '+40', '+30'), W(27, 'runner', 180), W(31, 'grunt', 350)]),
+    lv(18, [
+      M(0, 0, 999, { lock: 1500, stop: 13, life: 20 }), M(0, -2.8, 3, { stop: 8, life: 40 }), W(0, 'grunt', 280), G(6, '+20', '+25'), W(9, 'shield', 80), W(14, 'runner', 160), N(16, 2), N(16, -2), W(19, 'brute', 20), G(21, 'x2', '+30'), M(24, 0, 999, { lock: 2500, stop: 10, life: 12 }), W(24, 'grunt', 450), W(29, 'bomber', 60), W(33, 'shield', 120)]),
+    lv(20, [
+      G(0, '+20', 'x2'), P(2, -3.3, 200, 'laser'), W(5, 'grunt', 100), BOSS(9, 4, 15000), G(15, '+25', '+20'), P(18, 3.3, 400, 'minigun'), M(22, 0, 2, { stop: 8, life: 30 }), G(30, 'x2', '+30'), W(36, 'shield', 40), G(46, '+40', 'x2'), W(52, 'brute', 8)])
+  ];
+
+  /* ---------- the rest of the climb: 200 levels built from the same events, denser each world ---------- */
+  const MOB = ['grunt', 'runner', 'shield', 'brute', 'bomber', 'spitter', 'jumper', 'warden', 'splitter', 'phaser'];
+  const MOB_AT = { grunt: 0, runner: 0, shield: 0, brute: 0, bomber: 0, spitter: 44, jumper: 58, warden: 76, splitter: 96, phaser: 120 };
+  const HAZ = ['saw', 'barrel', 'mine', 'pillar', 'fire', 'fence', 'press', 'sniper', 'magnet', 'spikes', 'wall'];
+  const HAZ_AT = { saw: 0, barrel: 0, mine: 0, pillar: 0, fire: 0, fence: 0, press: 52, sniper: 68, magnet: 88, spikes: 108, wall: 132 };
+  const MODS = ['rush', 'rich', 'horde', 'elite', 'last'];
+  /* how many of each fit in one wave: a brute is worth a hundred grunts */
+  const CNT = { grunt: 1, runner: .72, shield: .42, brute: .045, bomber: .2, spitter: .13, jumper: .38, warden: .045, splitter: .3, phaser: .3 };
+  const TUNE_OF = i => i < 40 ? null : 1 + 1.15 * ((i - 40) / 199);
+
+  function seedRng(seed) {
+    let a = seed >>> 0;
+    return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+
+  /* a level's script: gates to grow the army, waves of whatever is unlocked by then, hazards
+     unlocked gradually, and a weapon stand now and then. Slot 7 of every world is the boss. */
+  function gen(i) {
+    const prog = (i - 40) / 199, j = i % 8, tune = TUNE_OF(i);
+    const r = seedRng(7717 + i * 131), pick = a => a[Math.floor(r() * a.length)];
+    const mobs = MOB.filter(m => MOB_AT[m] <= i);
+    const hazs = HAZ.filter(h => HAZ_AT[h] <= i);
+    const ev = [];
+    let t = 0;
+    const add = e => { e.t = Math.round(t * 100) / 100; ev.push(e); return e; };
+    /* counts are given as what should land on the bridge; the engine also scales waves by level */
+    const waveN = k => Math.round(k / (1 + i * .004) * (0.85 + r() * 0.3));
+    const horde = () => waveN(70 + prog * 300);
+    const lane = () => -3.4 + r() * 6.8;
+    const start = Math.round((j === 7 ? 18 : 6) + prog * 20);
+    const mod = (j !== 7 && i % 4 === 1) ? MODS[Math.floor(i / 4) % MODS.length] : '';
+
+    if (j === 7) {
+      /* boss world: a short warm-up, one gate, then the boss */
+      add({ k: 'army', l: '+' + Math.round(14 + prog * 40), r: 'x2' });
+      t = 2; add({ k: 'train', x: -3.4, n: Math.round(12 + prog * 10), v: 1 });
+      t = 2.5; add({ k: 'mult', x: -1.7, mult: 2, stop: 9, life: 26 });
+      t = 5; const bt = pick(mobs); add({ k: 'wave', type: bt, n: Math.round(waveN(30 + prog * 55) * CNT[bt] * 2), x: 0, w: 7 });
+      t = 8; add({ k: 'army', l: '+' + Math.round(16 + prog * 45), r: 'x' + (prog > .4 ? 3 : 2) });
+      t = 10; add({ k: 'boss', kind: Math.floor(i / 8) % 5, hp: Math.round((14000 + prog * 15000) / ((1 + i * .045) * tune * .8)) });
+      t = 17; add({ k: 'mult', x: 2.2, mult: 2, stop: 8, life: 20 });
+      t = 23; add({ k: 'army', l: '+' + Math.round(20 + prog * 50), r: '+' + Math.round(14 + prog * 30) });
+      t = 30; const bt2 = pick(mobs); add({ k: 'wave', type: bt2, n: Math.round(waveN(25 + prog * 40) * CNT[bt2] * 2), x: 0, w: 8 });
+      return { start, events: ev, mod, tune };
+    }
+
+    /* opening: gates so the squad can grow before the first wave lands */
+    add({ k: 'army', l: '+12', r: '+10' });
+    t = 1.4;
+    const recipe = [
+      { gate: .42, haz: .12, wave: .46 }, { gate: .34, haz: .12, wave: .34, train: .20 },
+      { gate: .16, haz: .56, wave: .28 }, { gate: .22, haz: .18, wave: .44, ped: .16 },
+      { gate: .34, haz: .18, wave: .48 }, { gate: .18, haz: .34, wave: .38, ped: .10 },
+      { gate: .26, haz: .34, wave: .40 }
+    ][j];
+    const dur = 26 + prog * 32;
+    const beat = () => (3 + r() * 1.3) / (1 + prog * .45);
+    const CAP = { gate: 8, haz: 6, ped: 3, train: 3, wave: 99 };
+    const count = { gate: 0, haz: 0, ped: 0, train: 0, wave: 0 };
+    while (t < dur) {
+      /* waves ramp inside the level: the first ones are small, the last ones are the level's peak */
+      const ramp = .38 + .62 * Math.min(1, t / dur);
+      const roll = r();
+      let acc = 0, kind = 'wave';
+      for (const k of ['gate', 'haz', 'wave', 'train', 'ped']) { acc += recipe[k] || 0; if (roll < acc) { kind = k; break; } }
+      if (count[kind] >= CAP[kind]) kind = 'wave';
+      count[kind]++;
+      if (kind === 'gate') {
+        const x = -2.2 + r() * 4.4;
+        /* multiplier gates are how the army keeps up with the horde, so they stay common */
+        if (r() < .66) add({ k: 'mult', x, mult: [2, 2, 2, 3, 3, 4][Math.floor(r() * 6)], stop: 8 + r() * 6, life: 20 + r() * 12, ...(r() < .2 ? { slide: .8 + r() * 1.4 } : {}) });
+        else {
+          const n1 = Math.round(12 + prog * 70 + r() * 15);
+          const hi = r();
+          /* one side pays out, the other punishes: x2/x3 is the real army growth */
+          add({ k: 'army', l: '+' + n1, r: hi < .45 ? 'x' + (prog > .5 && r() < .35 ? 3 : 2) : hi < .8 ? '+' + Math.round(n1 * .6) : '÷2' });
+        }
+      } else if (kind === 'haz') {
+        const h = pick(hazs), x = lane();
+        if (h === 'saw') add({ k: 'saw', x, amp: 1.4 + r() * 2.2, sp: 1.5 + r() * 1.6 });
+        else if (h === 'barrel') add({ k: 'barrel', x, w: 3.8 + r() * 1.8, hp: Math.round(60 + prog * 260) });
+        else if (h === 'mine') { add({ k: 'mine', x }); if (r() < .5) { t += .5; add({ k: 'mine', x: -x }); } }
+        else if (h === 'pillar') add({ k: 'pillar', x, hp: Math.round(120 + prog * 520), reward: Math.round(15 + prog * 30) });
+        else if (h === 'fire') add({ k: 'fire', x, w: 2.4 + r() * 1.6 });
+        else if (h === 'fence') add({ k: 'fence', x, w: 4.4 + r() * 1.6 });
+        else if (h === 'press') add({ k: 'press', x, w: 2.4 + r() * .8 });
+        else if (h === 'sniper') add({ k: 'sniper', x });
+        else if (h === 'magnet') add({ k: 'magnet', x });
+        else if (h === 'spikes') add({ k: 'spikes', x, w: 3.6 + r() * 1.4 });
+        else if (h === 'wall') add({ k: 'wall', x, w: 3.6 + r() * 1.6, hp: Math.round(90 + prog * 340) });
+      } else if (kind === 'train') {
+        add({ k: 'train', x: r() < .5 ? -3.4 : 3.4, n: Math.round(10 + prog * 12), v: 1 + Math.floor(r() * 2) });
+      } else if (kind === 'ped') {
+        add({ k: 'ped', x: lane(), hp: Math.round(60 + prog * 320), weapon: pick(['smg', 'shotgun', 'minigun', 'laser', 'rocket']) });
+      } else {
+        const type = pick(mobs);
+        add({ k: 'wave', type, n: Math.max(2, Math.round(waveN(horde() * ramp) * CNT[type])), x: r() < .3 ? lane() * .5 : 0, w: 5 + r() * 4 });
+      }
+      t += beat();
+    }
+    /* no level should be all traps: make sure there is something to shoot and a way to grow */
+    const waves = ev.filter(e => e.k === 'wave').length, mults = ev.filter(e => e.k === 'mult').length;
+    const grow = ev.filter(e => e.k === 'army' && e.r[0] === 'x').length;
+    for (let k = grow; k < 3; k++) {
+      t = 4 + r() * dur * .6;
+      add({ k: 'army', l: '+' + Math.round(10 + prog * 45), r: 'x' + (prog > .4 && r() < .4 ? 3 : 2) });
+    }
+    for (let k = waves; k < 3; k++) {
+      const type = pick(mobs);
+      add({ k: 'wave', type, n: Math.max(2, Math.round(waveN(horde()) * CNT[type])), x: 0, w: 7 });
+      t = Math.max(2, 3 + r() * dur * .8);
+    }
+    for (let k = mults; k < 2; k++) {
+      t = 6 + r() * dur * .4;
+      add({ k: 'mult', x: lane(), mult: [2, 2, 3][Math.floor(r() * 3)], stop: 9 + r() * 5, life: 22 });
+    }
+    ev.sort((a, b) => a.t - b.t);
+    return { start, events: ev, mod, tune };
+  }
+
+  const list = BASE;
+  for (let i = BASE.length; i < 240; i++) {
+    const g = gen(i);
+    list.push(lv(g.start, g.events));
+    list[list.length - 1].mod = g.mod;
+  }
+
+  /* toughness per level: the first 40 are the calibrated hand-built values, the rest climb evenly */
+  const TUNE = [0.52, 2.09, 1.66, 1.67, 1.75, 1.09, 1.17, 2.14, 1.01, 1.54, 2.39, 1.85, 1.98, 1.56, 1.45, 1.74, 2.2, 2.83, 6.62, 2.22, 1.92, 1.04, 1.98, 1.93, 3.62, 3.92, 0.97, 6.34, 3.64, 1.2, 2.58, 0.92, 1.8, 0.55, 3.06, 9.17, 2.69, 1.8, 2.25, 1.12];
+  for (let i = TUNE.length; i < list.length; i++) TUNE.push(+TUNE_OF(i).toFixed(3));
+
+  list.forEach((l, i) => { l.world = Math.floor(i / 8); l.biome = l.world % 5; l.tune = TUNE[i] || 1; });
+  return { list, worlds, TUNE };
+})();
+
+/* ---------- pure game logic (no DOM) ---------- */
+const Game = (() => {
+  const ETYPES = {
+    grunt: { hp: 1, sp: 2.1, r: .32, dmg: 1, s: .84 },
+    runner: { hp: 1, sp: 3.7, r: .3, dmg: 1, s: .82 },
+    shield: { hp: 5, sp: 1.75, r: .36, dmg: 2, s: .92 },
+    brute: { hp: 20, sp: 1.5, r: .62, dmg: 5, s: 1.55 },
+    bomber: { hp: 4, sp: 2.7, r: .45, dmg: 4, s: .95 },
+    /* spitter: stops at range and lobs a glob at your lane, so standing still is fatal */
+    spitter: { hp: 6, sp: 1.75, r: .4, dmg: 2, s: 1.0 },
+    /* jumper: hops forward in bursts, closing the gap faster than you can shoot it down */
+    jumper: { hp: 3, sp: 2.3, r: .34, dmg: 1, s: .92 },
+    /* warden: heals and speeds up everything around it, so it has to die first */
+    warden: { hp: 9, sp: 1.35, r: .4, dmg: 2, s: 1.0 },
+    /* splitter: breaks into two grunts when it dies */
+    splitter: { hp: 5, sp: 2.0, r: .42, dmg: 2, s: .96 },
+    /* phaser: goes solid and ghost every couple of seconds; bullets only land while solid */
+    phaser: { hp: 4, sp: 2.25, r: .34, dmg: 1, s: .92 }
+  };
+  const WEAPONS = {
+    rifle: { rate: 3, dmg: 1, n: 1, color: [1, .82, .15] },
+    smg: { rate: 4.6, dmg: 1.1, n: 1, color: [1, .62, .1] },
+    shotgun: { rate: 2.4, dmg: 1, n: 3, color: [1, .9, .45] },
+    minigun: { rate: 7.5, dmg: 1, n: 1, color: [1, .5, .08] },
+    laser: { rate: 3, dmg: 2.4, n: 1, pierce: 7, color: [.15, .9, 1] },
+    rocket: { rate: 1.7, dmg: 2.8, n: 1, splash: 1.5, color: [1, .28, .2] }
+  };
+  const MAXB = 420, BSPEED = 28, MAXN = 999;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  /* sunflower formation */
+  function formation(n) {
+    const V = Math.min(Math.max(n, 0), 60);
+    const R = Math.min(2.05, .38 * Math.sqrt(V));
+    return { V, R };
+  }
+  function slot(i, V, R) {
+    const a = i * 2.399963, r = V > 1 ? R * Math.sqrt((i + .5) / V) : 0;
+    return [Math.cos(a) * r, Math.sin(a) * r * .8];
+  }
+
+  function parseOp(s) {
+    const c = s[0], v = parseInt(s.slice(1), 10);
+    if (c === '+') return { op: '+', val: v };
+    if (c === '-') return { op: '+', val: -v };
+    if (c === 'x') return { op: 'x', val: v };
+    return { op: '÷', val: v };
+  }
+
+  function create(def, idx, up = {}, tune) {
+    const k = tune ?? def.tune;
+    const s = {
+      def, idx, world: def.world, biome: def.biome ?? (def.world % 5), t: 0, status: 'play', endT: 0,
+      n: def.start + (up.start || 0), weapon: 'rifle',
+      dmgK: 1 + .08 * (up.dmg || 0), rateK: 1 + .05 * (up.rate || 0),
+      hpK: (1 + idx * .045) * k, spK: 1 + idx * .006,
+      x: 0, tx: 0, fire: 0, pend: 0, hurtAcc: 0,
+      bullets: [], enemies: [], ents: [], zones: [], fx: [], boss: null,
+      events: def.events.slice().sort((a, b) => a.t - b.t), ei: 0,
+      total: 0, killed: 0, uid: 1, winT: 0, lastT: 0, rnd: rng(1000 + idx * 7919),
+      combo: 0, comboBest: 0, frenzy: 0, shield: 0, adren: 0, strike: 6, coinBonus: 0, tier: 0,
+      picks: [], pending: [], mod: def.mod || '', horde: 0, eliteK: 0, hitStop: 0
+    };
+    /* level modifiers: one extra rule for the whole level, shown before the start */
+    if (s.mod === 'rush') s.spK *= 1.22;
+    else if (s.mod === 'horde') { s.horde = 1.35; s.hpK *= .85; }
+    else if (s.mod === 'elite') s.eliteK = 2;
+    else if (s.mod === 'last') s.dmgK *= 1.45;
+    s.peak = s.n;
+    for (const e of s.events) { if (e.k === 'wave') s.total += waveSize(s, e); s.lastT = Math.max(s.lastT, e.t); }
+    s.grid = Array.from({ length: 11 * 66 }, () => []);
+    return s;
+  }
+  const waveSize = (s, e) => e.type === 'brute' ? e.n : Math.round(e.n * (1 + s.idx * .004));
+
+  function spawnWave(s, e) {
+    const T = ETYPES[e.type];
+    if (!T) return;
+    const n = Math.round(waveSize(s, e) * (s.horde || 1));
+    const gap = e.type === 'brute' ? 1.5 : e.type === 'bomber' ? 1.05 : e.type === 'warden' ? 1.3 : .6;
+    const cols = Math.max(1, Math.min(n, Math.floor(e.w / gap)));
+    const eliteP = .05 + (s.eliteK ? .13 : 0) + s.idx * .0004;
+    for (let i = 0; i < n; i++) {
+      const c = i % cols, r = Math.floor(i / cols);
