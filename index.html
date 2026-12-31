@@ -278,7 +278,7 @@ claude-share{--claude-background:rgba(4,7,10,.78)}
 /* Bridge Heroes loader: the game script is served as two text parts (a single upload this large was
    rejected by the hosting route), joined and run here in order, exactly as the original inline script. */
 (function () {
-  var parts = ['bh-part1.txt', 'bh-part2.txt'];
+  var parts = ['bh-part1.txt', 'bh-part2b.txt'];
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' HTTP ' + r.status); return r.text(); }); }
   Promise.all(parts.map(get)).then(function (a) {
     var sc = document.createElement('script');
