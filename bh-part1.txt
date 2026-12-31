@@ -1344,7 +1344,7 @@ const LEVELS = (() => {
   const BOSS = (t, kind, hp) => ({ t, k: 'boss', kind, hp });
   const lv = (start, events) => ({ start, events });
 
-  const WORLD_COLORS = ['#1c8dff', '#e8992c', '#46b8e8', '#e8472c', '#9a3cf0'];
+  const WORLD_COLORS = ['#35e7ff', '#ffc32b', '#9fd8ff', '#ff5c2e', '#b46bff'];
   const worlds = Array.from({ length: 30 }, (_, i) => ({ color: WORLD_COLORS[i % 5] }));
 
   const BASE = [
