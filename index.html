@@ -229,7 +229,7 @@ const I18N = (() => {
       backLabel: 'On the back', backs: ['Backpack', 'Cape', 'Jetpack', 'Wings', 'Nothing'], saveSkin: 'Save skin', skinSaved: 'Saved. Give it out with a code', needName: 'Give the skin a name', tooMany: 'Delete a skin first (30 at most)',
       mySkins: n => `My skins (${n})`, noSkins: 'No skins of your own yet', codeOnly: 'Codes only', shopHint: 'Tap a character to switch between sold in the shop and codes only',
       saveFail: "Couldn't save. Try again", noRights: 'Only the owner of the game can do this', adminOffline: "Can't reach the data right now",
-      builtInNote: 'Your 8 original codes still work too', friendsNote: 'For friends to use your codes, share the game with them; they need to be signed in to Claude',
+      builtInNote: 'Your 8 original codes still work too', friendsNote: 'Codes you add here work for every player, on every device',
       byCode: 'Get it with a code', codeTag: 'Code', checking: 'Checking…', codeOffline: "Can't check that code right now. Try again",
       gotCoins: n => `+${n} coins`, gotSkin: n => `New character: ${n}`, gotOpen: 'All levels open',
       codes: 'Codes', codeHint: 'Type your code', codeBad: 'Wrong code', codeUsed: 'You already used this code', del: 'Delete', ok: 'OK',
@@ -261,7 +261,7 @@ const I18N = (() => {
       backLabel: 'على الضهر', backs: ['شنطة', 'عباية', 'صاروخ', 'أجنحة', 'من غير'], saveSkin: 'احفظ السكن', skinSaved: 'اتحفظ.. وزّعه بكود', needName: 'اكتب اسم للسكن', tooMany: 'امسح سكن الأول (آخرك 30)',
       mySkins: n => `سكناتي (${n})`, noSkins: 'لسه معملتش سكنات', codeOnly: 'بالكود بس', shopHint: 'دوس على الشخصية علشان تبدّل بين «بتتباع» و«بالكود بس»',
       saveFail: 'معرفتش أحفظ.. جرب تاني', noRights: 'صاحب اللعبة بس اللي يقدر يعمل كده', adminOffline: 'مش عارف أوصل للبيانات دلوقتي',
-      builtInNote: 'الـ 8 أكواد القديمة لسه شغالين كمان', friendsNote: 'علشان صحابك يستخدموا أكوادك شاركهم اللعبة، ولازم يكونوا مسجلين دخول في Claude',
+      builtInNote: 'الـ 8 أكواد القديمة لسه شغالين كمان', friendsNote: 'الأكواد اللي تضيفها هنا بتشتغل مع كل اللاعبين على أي جهاز',
       byCode: 'تتاخد بكود', codeTag: 'كود', checking: 'بتأكد…', codeOffline: 'مش عارف أتأكد من الكود دلوقتي.. جرب تاني',
       gotCoins: n => `\u200e+${n} عملة`, gotSkin: n => `شخصية جديدة: ${n}`, gotOpen: 'كل المراحل اتفتحت',
       codes: 'أكواد', codeHint: 'اكتب الكود', codeBad: 'الكود غلط', codeUsed: 'الكود ده استعملته قبل كده', del: 'مسح', ok: 'تمام',
@@ -3016,22 +3016,113 @@ const Store = (() => {
     if (s.metadata?.fromCache) throw new Error('offline');
     return null;
   }
+  /* ---- where the owner's page keeps its work. With the Claude database present it goes there, the same
+     as before. Without it (itch, GitHub Pages, a plain file) it is kept in this browser, so the page works
+     anywhere. Codes made this way only work in the browser that made them: players elsewhere get the
+     built-in codes, and a code list shared by everyone needs a server ---- */
+  const OWNER = 'bridge-heroes-owner';
+  /* the shared store: one small Cloudflare Worker (see the worker repo) that holds the owner's codes and
+     catalogue so everything he adds in the admin page reaches every player, not just his own browser */
+  const REMOTE = 'https://bridge-heroes-store.yaseinkhaled38.workers.dev';
+  let pass = ''; /* the password typed at the gate, kept in memory only, to sign writes to the shared store */
+  const owner = {
+    read() {
+      const v = local.get(OWNER);
+      if (!v || typeof v !== 'object') return { shop: null, codes: [] };
+      return {
+        shop: v.shop && typeof v.shop === 'object' ? v.shop : null,
+        codes: Array.isArray(v.codes) ? v.codes.filter(c => c && c.code && c.key) : []
+      };
+    },
+    write(v) { local.set(OWNER, v); },
+    merge(data) {
+      if (!data || typeof data !== 'object') return;
+      const cur = this.read();
+      if (data.shop && typeof data.shop === 'object') cur.shop = data.shop;
+      if (Array.isArray(data.codes)) {
+        const byKey = new Map(cur.codes.map(c => [c.key, c]));
+        for (const c of data.codes) if (c && c.code && c.key) byKey.set(c.key, c);
+        cur.codes = [...byKey.values()];
+      }
+      this.write(cur);
+      if (cur.shop) local.set('bridge-heroes-shop', cur.shop);
+    },
+    /* what everyone else added; when it cannot be reached the game keeps using what this browser has */
+    async pull() {
+      try {
+        const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), 3500) : 0;
+        const r = await fetch(REMOTE + '/data', { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+        if (timer) clearTimeout(timer);
+        if (!r.ok) return false;
+        this.merge(await r.json());
+        return true;
+      } catch (e) { return false; }
+    },
+    /* send the owner's page to the shared store; only with the password he just typed */
+    async push() {
+      if (!pass) return false;
+      const cur = this.read();
+      const body = JSON.stringify({ password: pass, codes: cur.codes, shop: cur.shop });
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const r = await fetch(REMOTE + '/admin', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body
+          });
+          if (r.ok) return true;
+          if (r.status === 403) return false; /* wrong password: retrying will not help */
+        } catch (e) { /* try again */ }
+        await new Promise(ok => setTimeout(ok, 700));
+      }
+      return false;
+    }
+  };
   const shared = {
-    shop: () => read('config/shop'),
-    saveShop: async cfg => within((await need()).doc('config/shop').set(cfg), 15000),
-    async findCode(code) { const key = await codeKey(code), d = await read('codes/' + key); return d && { ...d, key }; },
+    async shop() {
+      if (db) { try { const cfg = await read('config/shop'); if (cfg) return cfg; } catch (e) { /* this browser instead */ } }
+      return owner.read().shop;
+    },
+    async saveShop(cfg) {
+      const cur = owner.read(); cur.shop = cfg; owner.write(cur);
+      owner.push();
+      if (!db) return;
+      await within((await need()).doc('config/shop').set(cfg), 15000);
+    },
+    async findCode(code) {
+      const key = await codeKey(code);
+      if (db) { try { const d = await read('codes/' + key); if (d) return { ...d, key }; } catch (e) { /* this browser instead */ } }
+      const hit = owner.read().codes.find(c => c.key === key);
+      return hit ? { ...hit, key } : null;
+    },
     async listCodes() {
-      const q = await within((await need()).collection('vault').get(), 10000);
-      if (q.empty && q.metadata?.fromCache) throw new Error('offline');
-      return q.docs.map(d => ({ ...plain(d), key: d.id }));
+      if (db) {
+        try {
+          const q = await within((await need()).collection('vault').get(), 10000);
+          if (!(q.empty && q.metadata?.fromCache)) return q.docs.map(d => ({ ...plain(d), key: d.id }));
+        } catch (e) { /* this browser instead */ }
+      }
+      return owner.read().codes.map(c => ({ ...c }));
     },
     async addCode(code, reward) {
-      const d = await need(), key = await codeKey(code);
+      const key = await codeKey(code);
+      const cur = owner.read();
+      cur.codes = [{ code, ...reward, key }, ...cur.codes.filter(c => c.key !== key)];
+      owner.write(cur);
+      owner.push();
+      if (!db) return key;
+      const d = await need();
       await within(d.doc('codes/' + key).set(reward), 15000);
       await within(d.doc('vault/' + key).set({ code, ...reward }), 15000);
       return key;
     },
     async removeCode(key) {
+      const cur = owner.read();
+      cur.codes = cur.codes.filter(c => c.key !== key);
+      owner.write(cur);
+      owner.push();
+      if (!db) return;
       const d = await need();
       await within(d.doc('codes/' + key).delete(), 15000);
       await within(d.doc('vault/' + key).delete(), 15000);
@@ -3057,7 +3148,7 @@ const Store = (() => {
       onCloud(body(s), body(r));
     } catch (e) { opened(); /* no cloud copy this visit: the device copy still works */ }
   }
-  return { local, push, connect, shared, isAdmin: () => admin, SAVE, RUN, SHOPKEY: 'bridge-heroes-shop' };
+  return { local, push, connect, shared, isAdmin: () => admin, SAVE, RUN, SHOPKEY: 'bridge-heroes-shop', setPass: v => { pass = String(v || ''); }, pull: () => owner.pull() };
 })();
 
 /* ---------- the owner's page: make codes, design characters, choose what only codes unlock.
@@ -3272,6 +3363,8 @@ const AdminPage = ({ screen, show, header, t, skinName, facePic, applyShop, isOp
   }
   applyShop(Store.local.get(Store.SHOPKEY));
   View.setStyle(save.skin, save.color);
+  /* what the owner added from anywhere shows up here too; if the shared store is down the game carries on */
+  Store.pull().then(ok => { if (ok) { applyShop(Store.local.get(Store.SHOPKEY)); View.setStyle(save.skin, save.color); } });
 
   const ICON = {
     pause: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>',
@@ -3530,7 +3623,7 @@ const AdminPage = ({ screen, show, header, t, skinName, facePic, applyShop, isOp
         <div class="toggle"><span>${t('language')}</span></div>
         <div class="langs">${[['en', 'English'], ['ar', 'العربية']].map(([k, label]) => `<button class="btn ${save.lang === k ? 'green' : 'grey'}" lang="${k}" aria-pressed="${save.lang === k}" data-a="lang" data-k="${k}" data-b="${back}">${label}</button>`).join('')}</div>
         <button class="btn" data-a="${back}">${t('back')}</button>
-        ${back === 'menu' && Store.isAdmin() ? `<button class="btn purple" data-a="admin">${t('adminPage')}</button>` : ''}
+        ${back === 'menu' ? `<button class="btn purple" data-a="admin">${t('adminPage')}</button>` : ''}
         ${back === 'menu' ? `<button class="btn red" data-a="askreset">${t('reset')}</button>` : ''}
       </div><div class="grow"></div>`, 'dim');
   }
@@ -3671,7 +3764,7 @@ const AdminPage = ({ screen, show, header, t, skinName, facePic, applyShop, isOp
     el.dataset.busy = '1';
     const ok = await passOk(el.value);
     if (mode !== 'adminGate') return;
-    if (ok === true) { adminOpen = true; mode = 'admin'; admin.open(); return; }
+    if (ok === true) { adminOpen = true; Store.setPass(el.value); mode = 'admin'; admin.open(); return; }
     adminGate(ok === null ? 'passNoCheck' : 'passWrong');
   }
 
